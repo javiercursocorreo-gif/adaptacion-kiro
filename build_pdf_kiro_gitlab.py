@@ -815,11 +815,11 @@ def compilar_pdf_reportlab():
         'H1',
         parent=styles['Heading2'],
         fontName='Helvetica-Bold',
-        fontSize=8.5,
-        leading=11.5,
+        fontSize=10.8,
+        leading=14.0,
         textColor=c_dark_blue,
-        spaceBefore=6,
-        spaceAfter=2.5,
+        spaceBefore=8,
+        spaceAfter=3.5,
         keepWithNext=True
     )
 
@@ -827,11 +827,11 @@ def compilar_pdf_reportlab():
         'H2',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=7.8,
-        leading=10.5,
+        fontSize=9.8,
+        leading=13.0,
         textColor=c_navy,
-        spaceBefore=4,
-        spaceAfter=2,
+        spaceBefore=5,
+        spaceAfter=2.5,
         keepWithNext=True
     )
 
@@ -839,44 +839,44 @@ def compilar_pdf_reportlab():
         'Body',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=7.2,
-        leading=10.2,
+        fontSize=9.0,
+        leading=12.4,
         textColor=colors.HexColor('#1E293B'),
-        spaceAfter=3
+        spaceAfter=4
     )
 
     bullet_style = ParagraphStyle(
         'Bullet',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=7,
-        leading=9.8,
+        fontSize=8.8,
+        leading=12.0,
         textColor=colors.HexColor('#1E293B'),
-        leftIndent=10,
-        spaceAfter=2
+        leftIndent=12,
+        spaceAfter=3
     )
 
-    toc_title = ParagraphStyle('TT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.5, leading=11, textColor=c_navy, spaceAfter=3)
-    toc_phase = ParagraphStyle('TP', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.2, leading=9.5, textColor=c_dark_blue, spaceBefore=1.5)
-    toc_sub = ParagraphStyle('TS', parent=styles['Normal'], fontName='Helvetica', fontSize=6.8, leading=8.8, textColor=c_slate, leftIndent=8)
+    toc_title = ParagraphStyle('TT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=10.0, leading=13.0, textColor=c_navy, spaceAfter=4)
+    toc_phase = ParagraphStyle('TP', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.8, leading=11.5, textColor=c_dark_blue, spaceBefore=2)
+    toc_sub = ParagraphStyle('TS', parent=styles['Normal'], fontName='Helvetica', fontSize=8.4, leading=11.0, textColor=c_slate, leftIndent=10)
 
-    danger_title = ParagraphStyle('DT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.6, leading=10, textColor=colors.HexColor('#B91C1C'), spaceAfter=1.5)
-    danger_body = ParagraphStyle('DB', parent=styles['Normal'], fontName='Helvetica', fontSize=7, leading=9.8, textColor=colors.HexColor('#7F1D1D'))
-    sol_title = ParagraphStyle('ST', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.6, leading=10, textColor=colors.HexColor('#15803D'), spaceAfter=1.5)
-    sol_body = ParagraphStyle('SB', parent=styles['Normal'], fontName='Helvetica', fontSize=7, leading=9.8, textColor=colors.HexColor('#14532D'), leftIndent=6, spaceAfter=1.5)
+    danger_title = ParagraphStyle('DT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9.4, leading=12.5, textColor=colors.HexColor('#B91C1C'), spaceAfter=2)
+    danger_body = ParagraphStyle('DB', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=12.0, textColor=colors.HexColor('#7F1D1D'))
+    sol_title = ParagraphStyle('ST', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9.4, leading=12.5, textColor=colors.HexColor('#15803D'), spaceAfter=2)
+    sol_body = ParagraphStyle('SB', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=12.0, textColor=colors.HexColor('#14532D'), leftIndent=8, spaceAfter=2)
 
-    rollback_title = ParagraphStyle('RT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.6, leading=10, textColor=colors.HexColor('#B45309'), spaceAfter=1.5)
-    rollback_body = ParagraphStyle('RB', parent=styles['Normal'], fontName='Helvetica', fontSize=7, leading=9.8, textColor=colors.HexColor('#78350F'))
+    rollback_title = ParagraphStyle('RT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9.4, leading=12.5, textColor=colors.HexColor('#B45309'), spaceAfter=2)
+    rollback_body = ParagraphStyle('RB', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=12.0, textColor=colors.HexColor('#78350F'))
 
-    feat_title = ParagraphStyle('FT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.8, leading=10.5, textColor=c_dark_blue, spaceAfter=2)
-    feat_body = ParagraphStyle('FB', parent=styles['Normal'], fontName='Helvetica', fontSize=7, leading=9.8, textColor=colors.HexColor('#0F172A'), spaceAfter=2.5)
+    feat_title = ParagraphStyle('FT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9.6, leading=12.8, textColor=c_dark_blue, spaceAfter=2.5)
+    feat_body = ParagraphStyle('FB', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=12.0, textColor=colors.HexColor('#0F172A'), spaceAfter=3)
 
-    param_title = ParagraphStyle('PT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.8, leading=10.5, textColor=colors.HexColor('#0F172A'), spaceAfter=1.5)
-    param_body = ParagraphStyle('PB', parent=styles['Normal'], fontName='Helvetica', fontSize=7, leading=9.8, textColor=colors.HexColor('#334155'), spaceAfter=1.5)
+    param_title = ParagraphStyle('PT', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=9.6, leading=12.8, textColor=colors.HexColor('#0F172A'), spaceAfter=2)
+    param_body = ParagraphStyle('PB', parent=styles['Normal'], fontName='Helvetica', fontSize=8.8, leading=12.0, textColor=colors.HexColor('#334155'), spaceAfter=2)
 
-    table_header = ParagraphStyle('TH', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=6.8, leading=9, textColor=c_navy)
-    table_cell = ParagraphStyle('TC', parent=styles['Normal'], fontName='Helvetica', fontSize=6.5, leading=8.8, textColor=colors.HexColor('#334155'))
-    table_cell_bold = ParagraphStyle('TCB', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=6.5, leading=8.8, textColor=c_navy)
+    table_header = ParagraphStyle('TH', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.4, leading=11.0, textColor=c_navy)
+    table_cell = ParagraphStyle('TC', parent=styles['Normal'], fontName='Helvetica', fontSize=8.2, leading=10.8, textColor=colors.HexColor('#334155'))
+    table_cell_bold = ParagraphStyle('TCB', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.2, leading=10.8, textColor=c_navy)
 
     story = []
 
@@ -886,9 +886,9 @@ def compilar_pdf_reportlab():
     story.append(HRFlowable(width="100%", thickness=1.2, color=c_blue, spaceBefore=0, spaceAfter=4))
 
     # TABLA DE CONTROL DE VERSIONES (TOP OF PAGE 1)
-    ver_header = ParagraphStyle('VH', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=6.5, leading=8.5, textColor=c_navy)
-    ver_cell = ParagraphStyle('VC', parent=styles['Normal'], fontName='Helvetica', fontSize=6.2, leading=8.2, textColor=colors.HexColor('#334155'))
-    ver_cell_bold = ParagraphStyle('VCB', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=6.2, leading=8.2, textColor=c_blue)
+    ver_header = ParagraphStyle('VH', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=8.0, leading=10.5, textColor=c_navy)
+    ver_cell = ParagraphStyle('VC', parent=styles['Normal'], fontName='Helvetica', fontSize=7.8, leading=10.2, textColor=colors.HexColor('#334155'))
+    ver_cell_bold = ParagraphStyle('VCB', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7.8, leading=10.2, textColor=c_blue)
 
     t_version_data = [
         [Paragraph("Versión", ver_header), Paragraph("Fecha", ver_header), Paragraph("Responsable", ver_header), Paragraph("Descripción Detallada del Cambio y Alcance de la Versión", ver_header)],
