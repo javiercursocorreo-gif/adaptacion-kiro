@@ -591,6 +591,7 @@
         <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>):</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>.</li>
         <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
         <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
+        <li><strong>Consejo Crítico Multi-Experto (<code>.kiro/steering/roast-room.md</code>):</strong> Skill con <code>inclusion: auto</code> (invocable también con <code>/roast-room</code>) que somete decisiones estratégicas o propuestas comerciales a debate de 3 rondas entre 7 perfiles reales (Bezos, Buffett, Graham, Hormozi, Gary V, Martell, Wickman) antes de emitir un veredicto puntuado.</li>
     </ul>
 
     <div class="kit-box">

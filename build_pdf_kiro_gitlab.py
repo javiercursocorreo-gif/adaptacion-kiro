@@ -653,6 +653,7 @@ def generar_html():
         <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>):</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>.</li>
         <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
         <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
+        <li><strong>Consejo Crítico Multi-Experto (<code>.kiro/steering/roast-room.md</code>):</strong> Skill con <code>inclusion: auto</code> (invocable también con <code>/roast-room</code>) que somete decisiones estratégicas o propuestas comerciales a debate de 3 rondas entre 7 perfiles reales (Bezos, Buffett, Graham, Hormozi, Gary V, Martell, Wickman) antes de emitir un veredicto puntuado.</li>
     </ul>
 
     <div class="kit-box">
@@ -1232,7 +1233,7 @@ def compilar_pdf_reportlab():
     story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo para tus directivos y equipo sin necesidad de configurar servidores web manuales ni pagar licencias extra.", body_style))
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
-    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro en VS Code permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/ y .kiro/specs/</code> (invocables con <b><code>/</code></b> o pidiéndolos con naturalidad). Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Skills</b> (4 bloques) + <b>Conocimiento del Dominio</b> + <b>Guía de Acceso a Datos</b> (indexación previa en manuales Word/Excel) + rol <b>Curador</b>, junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y <b>Carpeta Limpia</b> para pilotos en GitLab.", body_style))
+    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, consejo crítico multi-experto de 7 perfiles reales en 3 rondas con veredicto puntuado para decisiones estratégicas).", body_style))
 
     # PAGE 5: FASE 4 PUESTA EN MARCHA Y MATRIZ
     story.append(Paragraph("FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)", phase_style))
@@ -1422,6 +1423,22 @@ Compara nuevos requisitos del cliente frente a los análisis funcionales vigente
 """
     with open(os.path.join(temp_dir, ".kiro", "steering", "analista-gap.md"), "w", encoding="utf-8") as f:
         f.write(steering_gap)
+
+    # 4b. .kiro/steering/roast-room.md (inclusion: auto -> /roast-room o activación semántica)
+    steering_roast = """---
+inclusion: auto
+name: roast-room
+description: Consejo crítico multi-experto (Bezos, Buffett, Paul Graham, Alex Hormozi, Gary Vaynerchuk, Dan Martell, Gino Wickman). Usar cuando el consultor pida "roast room", "consulta al consejo" o quiera validar una decisión estratégica, propuesta comercial o inversión.
+---
+# Roast Room: Consejo Crítico Multi-Experto (3 Rondas)
+Actúa como Presidente del Consejo (Chair). No defiendas ningún bando ni inventes citas literales.
+1. **Mesa (4 perfiles en modo rápido o 7 en completo):** Incluye siempre a **Warren Buffett** (riesgo financiero/capital), **Jeff Bezos** (estrategia/reversibilidad), **Paul Graham** (demanda real), **Alex Hormozi** (oferta/precio), **Gino Wickman** (operación), **Dan Martell** (tiempo/equipo) y **Gary Vaynerchuk** (atención/mercado).
+2. **Ronda 1 (Posiciones):** Cada consejero puntúa las opciones (A, B, C, «no hacer nada») y señala riesgos críticos. Si hay unanimidad, fuerza al más escéptico a defender la postura contraria.
+3. **Ronda 2 (Debate):** Cruce directo entre los puntos de desacuerdo (cruxes).
+4. **Ronda 3 y Veredicto (<250 palabras):** Recomendación clara, puntuación por opción, 3 argumentos decisivos, la objeción más fuerte y 3 próximos pasos concretos.
+"""
+    with open(os.path.join(temp_dir, ".kiro", "steering", "roast-room.md"), "w", encoding="utf-8") as f:
+        f.write(steering_roast)
 
     # 5. .kiro/specs/gap-funcional/ (Spec-Driven Development)
     with open(os.path.join(temp_dir, ".kiro", "specs", "gap-funcional", "requirements.md"), "w", encoding="utf-8") as f:
