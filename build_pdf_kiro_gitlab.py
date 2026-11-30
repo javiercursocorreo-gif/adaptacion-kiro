@@ -997,7 +997,6 @@ def compilar_pdf_reportlab():
     ]))
     story.append(t_rec)
     story.append(Spacer(1, 4))
-    story.append(PageBreak())
 
     # PAGE 2: .GITHUB, SANDBOX, TABLA, ROLLBACK Y FASE 1
     story.append(Paragraph("0.3 Arquitectura Limpia .kiro/ y AGENTS.md: Cero Referencias a GitHub en GitLab", h1_style))
@@ -1104,7 +1103,6 @@ def compilar_pdf_reportlab():
             "<b>Trazabilidad de Hitos:</b> Registro correlativo de cada avance para evitar desvíos del calendario de entregables."
         ]
     ))
-    story.append(PageBreak())
 
     # PAGE 3: D3, D4, CARPETA RAÍZ Y FASE 2
     story.append(make_detailed_4d_box(
@@ -1188,7 +1186,6 @@ def compilar_pdf_reportlab():
         "Política 6:", "Prevalencia de las Reglas (AGENTS.md y .kiro/steering/)",
         "Las directrices del manual de estilo de tu empresa tienen prioridad absoluta sobre cualquier sugerencia que la IA formule en el chat."
     ))
-    story.append(PageBreak())
 
     # PAGE 4: FASE 3 PROTOCOLOS DE GOBERNANZA
     story.append(Paragraph("FASE 3: PROTOCOLOS DE GOBERNANZA (AGENTS.md y .kiro/steering/)", phase_style))
@@ -1236,7 +1233,6 @@ def compilar_pdf_reportlab():
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
     story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro en VS Code permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/ y .kiro/specs/</code> (invocables con <b><code>/</code></b> o pidiéndolos con naturalidad). Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Skills</b> (4 bloques) + <b>Conocimiento del Dominio</b> + <b>Guía de Acceso a Datos</b> (indexación previa en manuales Word/Excel) + rol <b>Curador</b>, junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y <b>Carpeta Limpia</b> para pilotos en GitLab.", body_style))
-    story.append(PageBreak())
 
     # PAGE 5: FASE 4 PUESTA EN MARCHA Y MATRIZ
     story.append(Paragraph("FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)", phase_style))
