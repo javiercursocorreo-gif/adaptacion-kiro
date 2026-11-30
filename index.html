@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gobernanza y Arquitectura Amazon Kiro &amp; GitLab</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 36px 20px; line-height: 1.55; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    h1 { font-size: 1.9rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 28px; font-size: 0.98rem; }
+    .grid { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .card h2 { font-size: 1.12rem; margin-bottom: 4px; color: #fff; }
+    .card p { font-size: 0.9rem; color: var(--muted); max-width: 560px; }
+    .btn { background: var(--accent); color: #0f172a; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; font-size: 0.92rem; white-space: nowrap; }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">ENTORNO CORPORATIVO · AMAZON KIRO &amp; GITLAB · v1.0</span>
+    <h1>Portal de Entregables: Arquitectura y Gobernanza</h1>
+    <p class="sub">Repositorio vivo actualizado de forma continua. Descarga siempre desde aquí la última versión oficial sin depender de adjuntos por correo.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h2>01. Procedimiento de Gap Funcional Determinista (PDF)</h2>
+          <p>Empieza por aquí: guía paso a paso (8 pasos) para comparar requisitos de cliente contra análisis funcionales vigentes en Excel sin deriva numérica.</p>
+        </div>
+        <a class="btn" href="01.%20PROCEDIMIENTO_GAP_FUNCIONAL_DETERMINISTA_KIRO.pdf?v=20261130a" target="_blank">Abrir PDF (2 págs.) ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>02. Kit de Inicio en 1 Clic (ZIP)</h2>
+          <p>Workspace listo para descomprimir y abrir en Amazon Kiro: incluye <code>AGENTS.md</code>, <code>.kiro/steering/</code>, <code>.kiro/specs/gap-funcional/</code>, <code>.kiro/hooks/</code>, <code>sandbox.json</code>, <code>fuentes_datos/</code>, <code>plantilla_matriz_gap_funcional.csv</code> y <code>desactivar_gobernanza.bat</code>.</p>
+        </div>
+        <a class="btn btn-green" href="02.%20WORKSPACE-KIRO-GITLAB-PLANTILLA.zip?v=20261130a" download>Descargar Kit ZIP ⬇</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>03. Guía Maestra de Arquitectura y Gobernanza (PDF / Web)</h2>
+          <p>Documentación técnica completa: mitigación de las 4 D, aislamiento de TI, Steering, Specs EARS, Hooks, Sandbox, 4 Frenos de Git y comparativa frente a Antigravity 2.0.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="03.%20ARQUITECTURA_Y_SOLUCIONES_KIRO_GITLAB.pdf?v=20261130a" target="_blank">Abrir PDF (5 págs.) ↗</a>
+          <a class="btn btn-outline" href="ARQUITECTURA_Y_SOLUCIONES_KIRO_GITLAB.html?v=20261130a" target="_blank">Leer en Web ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Registro de cambios: <a href="HISTORIAL_VERSIONES_KIRO.md" style="color: var(--accent);">HISTORIAL_VERSIONES_KIRO.md</a> · Actualización sincronizada con la arquitectura maestra.
+    </footer>
+  </div>
+</body>
+</html>

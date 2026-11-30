@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía de Gobernanza y Productividad con Amazon Kiro & GitLab para Consultores Senior</title>
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #f87171;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --success-border: #4ade80;
+            --callout-bg: #f0f9ff;
+            --callout-border: #38bdf8;
+            --rollback-bg: #fffbeb;
+            --rollback-border: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 40px;
+            border: 1px solid var(--border);
+        }
+        .badge-corp {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: #0f172a;
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .version-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 25px 0;
+            font-size: 12px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .version-table th {
+            background: #e2e8f0;
+            color: #0f172a;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .version-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        .version-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .quote-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            font-size: 13.5px;
+            color: #334155;
+            margin-bottom: 28px;
+        }
+        .toc {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 35px;
+        }
+        .toc-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .toc li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .toc li ul {
+            padding-left: 20px;
+            margin-top: 4px;
+        }
+        .toc li ul li {
+            margin-bottom: 4px;
+            font-size: 12.5px;
+        }
+        .toc a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .phase-header {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 8px;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        h2 {
+            font-size: 17px;
+            color: #0f172a;
+            margin-top: 24px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+        h3 {
+            font-size: 14.5px;
+            color: #1e293b;
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+        p, li {
+            font-size: 13.5px;
+            color: #334155;
+        }
+        .danger-box {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-left: 5px solid var(--danger);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+        }
+        .danger-box .title {
+            font-weight: 700;
+            color: #991b1b;
+            font-size: 13.5px;
+            margin-bottom: 4px;
+        }
+        .solution-box {
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            border-left: 5px solid var(--success);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 22px;
+        }
+        .solution-box .title {
+            font-weight: 700;
+            color: #166534;
+            font-size: 13.5px;
+            margin-bottom: 4px;
+        }
+        .callout-blue {
+            background: var(--callout-bg);
+            border: 1px solid var(--callout-border);
+            border-left: 5px solid #0284c7;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0;
+        }
+        .callout-blue .title {
+            font-weight: 700;
+            color: #0369a1;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .rollback-box {
+            background: var(--rollback-bg);
+            border: 1px solid var(--rollback-border);
+            border-left: 5px solid #d97706;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0;
+        }
+        .rollback-box .title {
+            font-weight: 700;
+            color: #b45309;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .param-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #475569;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+        .param-card .name {
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            font-size: 12.5px;
+        }
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+        }
+        td {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .kit-box {
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 20px;
+        }
+        .kit-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #15803d;
+            margin-bottom: 10px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <span class="badge-corp">Guía de Gobernanza para Consultoría Corporativa</span>
+    <h1>Guía de Arquitectura, Parametrización y Gobernanza en Amazon Kiro & GitLab</h1>
+    <div class="subtitle">Manual Maestro de Productividad y Control de IA para Consultores y Profesionales Senior (+65)<br/>Cómo dirigir a Amazon Kiro sobre repositorios corporativos en GitLab, generar entregables de alto impacto, blindar la confidencialidad y operar sin alterar el entorno habitual del ordenador de la empresa.</div>
+
+    <!-- TABLA DE CONTROL DE VERSIONES -->
+    <table class="version-table">
+        <thead>
+            <tr>
+                <th style="width: 75px;">Versión</th>
+                <th style="width: 85px;">Fecha</th>
+                <th style="width: 130px;">Responsable</th>
+                <th>Descripción Detallada del Cambio y Alcance de la Versión</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="version-tag">v1.0</span></td>
+                <td>30/11/2026</td>
+                <td>Marco Gobernanza IA</td>
+                <td><strong>Edición Inicial Oficial Entregada:</strong> Adaptación íntegra para Consultoría Senior (+65). Arquitectura nativa de <b>Amazon Kiro</b> (<code>AGENTS.md</code>, <code>.kiro/steering/</code>, <code>.kiro/specs/</code>, <code>.kiro/hooks/</code>, <code>.kiro/settings/mcp.json</code>) sin tocar TI; aislamiento con <code>sandbox.json</code> y <code>permissions.yaml</code>; Divulgación Progresiva y Spec-Driven Development; mitigación de las 4 D y anti-patrón <i>Dependency Rabbit Hole</i>; 4 Frenos de Git; script de marcha atrás en 5 seg; y publicación en GitLab Pages.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="quote-box">
+        «En consultoría estratégica y de negocio, la inteligencia artificial no sustituye al criterio del consultor: acelera la redacción de informes y el análisis de datos. El verdadero peligro es perder el gobierno sobre las fuentes, los números y los entregables. La redacción se apoya en la IA; el rigor metodológico, la confidencialidad y la verificación final jamás.»<br/>
+        <strong>— Marco de Gobernanza en IA para Consultoría Senior</strong>
+    </div>
+
+    <div class="toc">
+        <div class="toc-title">Índice General de Fases y Protocolos</div>
+        <ul>
+            <li><strong><a href="#fase0">FASE 0: EL ENTORNO DE CONSULTORÍA (AMAZON KIRO IDE, CLI Y SEGURIDAD)</a></strong>
+                <ul>
+                    <li><a href="#f0-1">0.1 ¿Qué es Amazon Kiro IDE? Su Relación con Code OSS (VS Code) y Kiro CLI</a></li>
+                    <li><a href="#f0-2">0.2 Ajustes Globales vs. Locales: La Garantía de que tu Puesto de Trabajo NO se Desconfigura</a></li>
+                    <li><a href="#f0-3">0.3 Arquitectura Limpia .kiro/ y AGENTS.md: Cero Referencias a GitHub en GitLab</a></li>
+                    <li><a href="#f0-4">0.4 Entorno de Pruebas Seguro (Sandbox Piloto): Cómo Experimentar sin Tocar tu Día a Día</a></li>
+                    <li><a href="#f0-5">0.5 Tabla Comparativa de Parametrización Exhaustiva en settings.json</a></li>
+                    <li><a href="#f0-6">0.6 El Protocolo de Marcha Atrás (Rollback en 5 Segundos para Dejar Todo como Estaba)</a></li>
+                </ul>
+            </li>
+            <li><strong><a href="#fase1">FASE 1: FUNDAMENTOS Y GESTIÓN DE RIESGOS EN CONSULTORÍA</a></strong>
+                <ul>
+                    <li><a href="#f1-1">1.1 De la Ilusión del 'Vibe Coding' a la Consultoría Rigurosa con IA</a></li>
+                    <li><a href="#f1-2">1.2 Las 4 D del Riesgo de la IA en Informes Corporativos (Duplicación, Drift, Deluge, Deception)</a></li>
+                    <li><a href="#f1-3">1.3 Arquitectura de Carpeta Raíz: Organización Limpia de Documentos y Entregables</a></li>
+                </ul>
+            </li>
+            <li><strong><a href="#fase2">FASE 2: EL MOTOR DE AMAZON KIRO Y DIRECTIVAS DE TRABAJO</a></strong>
+                <ul>
+                    <li><a href="#f2-1">2.1 Selección de Modelos para Consultoría (Claude 3.5 Sonnet para Informes vs. GPT-4o para Datos)</a></li>
+                    <li><a href="#f2-2">2.2 Modificadores de Enfoque: Cómo dar Contexto a la IA sin Copiar y Pegar</a></li>
+                    <li><a href="#f2-3">2.3 Las 6 Políticas Maestras de Parametrización en el Trabajo Diario</a></li>
+                </ul>
+            </li>
+            <li><strong><a href="#fase3">FASE 3: PROTOCOLOS DE GOBERNANZA (AGENTS.md y .kiro/steering/)</a></strong>
+                <ul>
+                    <li><a href="#f3-1">3.1 Cero Interrupciones (Cero-Submits): Trabajo Desatendido sin Ventanas de Aprobación</a></li>
+                    <li><a href="#f3-2">3.2 El Método de las 3 Preguntas Clave: ¿Cuándo, Cómo y Por Qué Trabajar en Silencio?</a></li>
+                    <li><a href="#f3-3">3.3 Protocolo Cognitivo Elephant-Goldfish: Memoria del Proyecto vs. Revisiones Aisladas</a></li>
+                    <li><a href="#f3-4">3.4 Trazabilidad de Versiones y Control de Entregables ([COMANDO XX])</a></li>
+                    <li><a href="#f3-5">3.5 Cero Trozos de Código Sueltos y Regla «Solo Borradores»</a></li>
+                    <li><a href="#f3-6">3.6 Dashboards Ejecutivos Interactivos en HTML (Generative UI para Clientes y Directores)</a></li>
+                    <li><a href="#f3-7">3.7 Publicación Automática en GitLab Pages e Intranet Corporativa sin Servidores</a></li>
+                    <li><a href="#f3-8">3.8 Skills Reutilizables en Amazon Kiro (.kiro/steering/ y .kiro/specs/): Atajos con «/» para Consultoría</a></li>
+                </ul>
+            </li>
+            <li><strong><a href="#fase4">FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)</a></strong>
+                <ul>
+                    <li><a href="#f4-1">4.1 La Plantilla Universal de Consultoría (02. WORKSPACE-KIRO-GITLAB-PLANTILLA.zip)</a></li>
+                    <li><a href="#f4-2">4.2 Activación Paso a Paso en tu Portátil Corporativo Windows o Mac</a></li>
+                    <li><a href="#f4-3">4.3 Matriz Comparativa: La Consultoría Tradicional con IA vs. Metodología Gobernada</a></li>
+                    <li><a href="#f4-4">4.4 Capacidades Exclusivas de Antigravity no Disponibles en Amazon Kiro</a></li>
+                    <li><a href="#f4-5">4.5 Tabla Comparativa de Protocolos de Gobernanza: Antigravity vs. Amazon Kiro</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- FASE 0 -->
+    <div id="fase0" class="phase-header">FASE 0: EL ENTORNO DE CONSULTORÍA (AMAZON KIRO IDE, CLI Y SEGURIDAD)</div>
+
+    <h2 id="f0-1">0.1 ¿Qué es Amazon Kiro IDE? Su Relación con Code OSS (VS Code) y Kiro CLI</h2>
+    <p>Una duda habitual cuando un consultor empieza a utilizar Amazon Kiro es: <em>«¿Qué relación tiene con VS Code y con Google Antigravity?»</em>. La respuesta está en su arquitectura compartida:</p>
+    <ul>
+        <li><strong>Amazon Kiro es un IDE Agéntico propio (basado en Code-OSS):</strong> A diferencia de simples extensiones, Kiro se instala como aplicación completa (<code>kiro.dev</code>) o vía terminal (<code>kiro-cli</code>), utilizando modelos Anthropic Claude (vía AWS) y el modo inteligente <strong>Auto</strong>.</li>
+        <li><strong>Spec-Driven Development (SDD) nativo:</strong> Organiza el trabajo mediante la carpeta local <code>.kiro/</code> (<code>steering/</code>, <code>specs/</code>, <code>hooks/</code>, <code>settings/</code>) y soporta nativamente <code>AGENTS.md</code> en la raíz del proyecto.</li>
+        <li><strong>Equivalencia con Google Antigravity IDE:</strong> Ambos comparten el mismo núcleo abierto <strong>Code-OSS</strong> (explorador lateral, diffs visuales, terminal integrada y <code>.vscode/settings.json</code>). Lo que aprendes en uno funciona directamente en el otro.</li>
+    </ul>
+
+    <div class="info-box">
+        <strong>📌 Superficies Oficiales de Amazon Kiro:</strong>
+        <ul>
+            <li><strong>Amazon Kiro IDE (el de esta guía):</strong> Entorno de escritorio completo para gestionar carpetas locales, especificaciones EARS, diffs visuales, terminal integrada y repositorios privados en <strong>GitLab</strong>.</li>
+            <li><strong>Kiro CLI (<code>kiro-cli</code>):</strong> Ejecutable único de terminal para automatizaciones, diagnóstico (<code>kiro-cli diagnostic</code>) y ejecución desatendida en CI/CD.</li>
+        </ul>
+    </div>
+
+    <h2 id="f0-2">0.2 Ajustes Globales vs. Locales: La Garantía de que tu Puesto de Trabajo NO se Desconfigura</h2>
+    <p>En el ordenador Windows que te ha facilitado la empresa, el departamento de Sistemas/IT ya tiene configuradas directivas corporativas. Es fundamental tener la certeza absoluta de que seguir esta guía <strong>no romperá tu configuración diaria ni te impedirá trabajar en tus tareas habituales</strong>.</p>
+    <p>VS Code gestiona su configuración en dos niveles estrictamente separados:</p>
+    <ol>
+        <li><strong>Ajustes Globales de Usuario (User Settings):</strong> Se guardan en una carpeta protegida del sistema operativo (en <code>AppData\Roaming\Code\User\settings.json</code> de Windows). Definen el comportamiento general de tu programa para toda la empresa. <strong>Nuestra metodología NUNCA toca ni modifica estos ajustes globales.</strong></li>
+        <li><strong>Ajustes Locales de Proyecto (Workspace Settings):</strong> Se guardan dentro de la carpeta concreta en la que estés trabajando, dentro de una subcarpeta llamada <code>.vscode/settings.json</code>. <strong>Solo tienen efecto mientras esa carpeta esté abierta en pantalla.</strong></li>
+    </ol>
+
+    <div class="solution-box">
+        <div class="title">🛡️ Garantía de Integridad Corporativa:</div>
+        Al cerrar la carpeta del proyecto piloto y abrir cualquier otro trabajo de tu empresa, VS Code vuelve al 100% a su estado estándar habitual. No queda ningún ajuste residual ni modificación que afecte a tus otras herramientas.
+    </div>
+
+    <h2 id="f0-3">0.3 Arquitectura Limpia .kiro/ y AGENTS.md: Cero Referencias a GitHub en GitLab</h2>
+    <p>Otra fuente lógica de confusión es ver una carpeta llamada <code>.github</code> cuando la empresa utiliza exclusivamente <strong>GitLab</strong>. La explicación es puramente técnica y no implica ninguna conexión con GitHub:</p>
+    <ul>
+        <li>Como la extensión fue desarrollada por el equipo de GitHub (Microsoft), sus programadores fijaron en el código interno de VS Code que el archivo donde se leen las instrucciones obligatorias debe llamarse por defecto <code>AGENTS.md y .kiro/steering/</code> en el disco local.</li>
+        <li><strong>Es únicamente un nombre de carpeta en tu disco duro:</strong> No conecta con internet ni sube datos a GitHub. Cuando sincronices tu trabajo con GitLab, esa carpetita viaja y se almacena en el servidor privado de GitLab de tu empresa exactamente igual que cualquier otra carpeta de informes.</li>
+    </ul>
+
+    <h2 id="f0-4">0.4 Entorno de Pruebas Seguro (Sandbox Piloto): Cómo Experimentar sin Tocar tu Día a Día</h2>
+    <p>Para mayor tranquilidad, un consultor no debe realizar experimentos directamente sobre los proyectos críticos de la empresa. Existen dos formas impecables de crear un "laboratorio seguro":</p>
+    <ul>
+        <li><strong>Opción 1: Carpeta Piloto Aislada (Recomendada):</strong> Crea en tu disco local una carpeta llamada <code>C:\Piloto-Consultoria-IA\</code>. Descomprime allí la plantilla y abre únicamente esa carpeta en VS Code (<code>code .</code>). Todo lo que pruebes ocurrirá dentro de esa caja de arena; tus repositorios reales de GitLab no se verán afectados.</li>
+        <li><strong>Opción 2: Perfiles Nativos de VS Code (Perfil Limpio de Gestión Documental):</strong> VS Code permite crear perfiles estancos. En el icono de engranaje (abajo a la izquierda), haz clic en <strong>Profiles ➔ Create Profile</strong> (ej. <em>"Gestión Documental IA"</em>). Además de aislar tus pruebas, te permite ocultar paneles de programación para trabajar cómodamente solo con informes y documentos.</li>
+    </ul>
+
+    <h2 id="f0-5">0.5 Tabla Comparativa de Parametrización Exhaustiva en settings.json</h2>
+    <p>Los parámetros que la plantilla inyecta en <code>.vscode/settings.json</code> actúan exclusivamente dentro de la carpeta del proyecto, optimizando la velocidad y garantizando el cumplimiento normativo:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parámetro (settings.json local)</th>
+                <th>Valor Recomendado</th>
+                <th>Justificación Técnica y Beneficio en Consultoría</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>chat.editing.autoAcceptDelay</code></td>
+                <td><code>0</code></td>
+                <td><strong>Cero-Submits:</strong> Aplica las modificaciones de Amazon Kiro Edits de forma desatendida sin obligarte a pulsar "Accept" en cada párrafo.</td>
+            </tr>
+            <tr>
+                <td><code>terminal.integrated.allowChaining</code></td>
+                <td><code>true</code></td>
+                <td>Permite encadenar verificaciones automáticas y sincronizaciones con GitLab sin alertas intermedias.</td>
+            </tr>
+            <tr>
+                <td><code>chat.projectContext.enabled</code></td>
+                <td><code>true</code></td>
+                <td>Habilita la indexación local para que <code>@workspace</code> reconozca todos los documentos y actas del cliente.</td>
+            </tr>
+            <tr>
+                <td><code>debug.filterGitIgnored</code></td>
+                <td><code>true</code></td>
+                <td><strong>Blindaje de Confidencialidad:</strong> Impide que Amazon Kiro lea archivos protegidos o ignorados en <code>.gitignore</code>.</td>
+            </tr>
+            <tr>
+                <td><code>telemetry.telemetryLevel</code></td>
+                <td><code>"off"</code></td>
+                <td>Desactiva el envío de diagnósticos hacia el exterior, garantizando el cumplimiento estricto del secreto profesional y GDPR.</td>
+            </tr>
+            <tr>
+                <td><code>files.watcherExclude</code></td>
+                <td>Exclusiones masivas</td>
+                <td>Optimiza la memoria del portátil corporativo ignorando carpetas de sistema pesadas y cachés.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="f0-6">0.6 El Protocolo de Marcha Atrás (Rollback en 5 Segundos para Dejar Todo como Estaba)</h2>
+    <div class="rollback-box">
+        <div class="title">⏪ PROTOCOLO DE DESACTIVACIÓN Y MARCHA ATRÁS (ROLLBACK):</div>
+        <p>Toda la gobernanza que inyectamos reside exclusivamente en dos carpetas dentro del proyecto:</p>
+        <ul>
+            <li>La carpeta <code>.vscode/</code> (que contiene los parámetros locales).</li>
+            <li>La carpeta <code>.kiro/</code> o <code>AGENTS.md y </code> (que contiene el archivo de instrucciones).</li>
+        </ul>
+        <p><strong>Para anular todo en 5 segundos:</strong> Solo tienes que borrar esas dos carpetas de tu proyecto (o hacer doble clic en el archivo <code>desactivar_gobernanza.bat</code> que hemos incluido en la plantilla). En ese mismo instante, Amazon Kiro vuelve a funcionar en modo estándar como si nada hubiera pasado.</p>
+    </div>
+
+    <!-- FASE 1 -->
+    <div id="fase1" class="phase-header">FASE 1: FUNDAMENTOS Y GESTIÓN DE RIESGOS EN CONSULTORÍA</div>
+
+    <h2 id="f1-1">1.1 De la Ilusión del 'Vibe Coding' a la Consultoría Rigurosa con IA</h2>
+    <p>En el uso no profesional de la IA está de moda el <em>"Vibe Coding"</em>: dialogar con el asistente como si fuera un colega de charla y aceptar sus respuestas sin contrastar. En consultoría de negocio, estrategia o procesos, esto es inaceptable.</p>
+    <p>La inteligencia artificial genera texto convincente basándose en probabilidades estadísticas, no en conocimiento verificado de tu cliente. Si no se le imponen directivas férreas, la IA inventará datos demográficos, citará normativas derogadas o mezclará metodologías incompatibles. Nuestro marco de <strong>Gobernanza</strong> transforma a Amazon Kiro en un redactor analítico disciplinado que respeta escrupulosamente los datos aportados por el consultor.</p>
+
+    <h2 id="f1-2">1.2 Las 4 D del Riesgo de la IA en Informes Corporativos (Duplicación, Drift, Deluge, Deception)</h2>
+    <p>En consultoría, los cuatro grandes riesgos de trabajar con modelos de IA son:</p>
+
+    <div class="danger-box">
+        <div class="title">⚠️ 1. DUPLICACIÓN (Reinvención de Metodologías ya Existentes)</div>
+        Al redactar una propuesta o un entregable, la IA tiende a inventar nuevos marcos de trabajo o glosarios cuando la firma de consultoría ya dispone de metodologías estándar homologadas. Esto confunde al cliente y fragmenta la coherencia del equipo.
+    </div>
+    <div class="solution-box">
+        <div class="title">🛡️ SOLUCIÓN EN CONSULTORÍA:</div>
+        Inyectar en el contexto los manuales metodológicos existentes en el repositorio de GitLab (mediante el comando <code>#file</code>) para que la IA aplique siempre los estándares y formatos oficiales de tu empresa.
+    </div>
+
+    <div class="danger-box">
+        <div class="title">⚠️ 2. DRIFT (Desviación del Alcance del Proyecto)</div>
+        Conforme el chat se alarga, la IA sufre fatiga de contexto: olvida los objetivos del pliego técnico o la propuesta comercial, y empieza a proponer iniciativas que exceden el presupuesto o el alcance pactado con el cliente.
+    </div>
+    <div class="solution-box">
+        <div class="title">🛡️ SOLUCIÓN EN CONSULTORÍA:</div>
+        Fijar el alcance en un documento inmutable (<code>ALCANCE_PROYECTO.md</code>) e iniciar conversaciones limpias para cada fase del informe, asegurando que la IA no arrastre ruido conversacional.
+    </div>
+
+    <div class="danger-box">
+        <div class="title">⚠️ 3. DELUGE (Diluvio de Palabrería y 'Paja' Documental)</div>
+        Los modelos generativos tienden a rellenar páginas con prosa grandilocuente pero vacía de contenido práctico. Un informe de 80 páginas que no aporta soluciones ejecutivas concretas deteriora la reputación del consultor.
+    </div>
+    <div class="solution-box">
+        <div class="title">🛡️ SOLUCIÓN EN CONSULTORÍA:</div>
+        Regla de Síntesis Ejecutiva: Directivas estrictas que obligan a la IA a estructurar la información en tablas comparativas, matrices DAFO, cuadros de mando y planes de acción con plazos y responsables cuantificados.
+    </div>
+
+    <div class="danger-box">
+        <div class="title">⚠️ 4. DECEPTION (Datos Inventados y Alucinaciones Estadísticas)</div>
+        El informe luce visualmente impecable, pero incluye porcentajes de mercado inventados, artículos de ley inexistentes o gráficos con datos falsos que no resisten una reunión con el comité de dirección del cliente.
+    </div>
+    <div class="solution-box">
+        <div class="title">🛡️ SOLUCIÓN EN CONSULTORÍA:</div>
+        Obligación de Trazabilidad: Prohibido admitir datos o cifras que no provengan de los documentos fuente aportados por el consultor. Verificación previa y poda inmediata de cualquier aserción no fundamentada.
+    </div>
+
+    <h2 id="f1-3">1.3 Arquitectura de Carpeta Raíz: Organización Limpia de Documentos y Entregables</h2>
+    <p>Para que Amazon Kiro entienda la totalidad del encargo de consultoría, todo el material del proyecto (antecedentes, entrevistas, actas de reuniones, pliegos y borradores) debe residir bajo una <strong>carpeta raíz única</strong> sincronizada con GitLab. Al abrir esa carpeta con <code>code .</code>, Amazon Kiro tiene visión 360º de toda la documentación del cliente sin perderse en carpetas ajenas.</p>
+
+    <!-- FASE 2 -->
+    <div id="fase2" class="phase-header">FASE 2: EL MOTOR DE AMAZON KIRO Y DIRECTIVAS DE TRABAJO</div>
+
+    <h2 id="f2-1">2.1 Selección de Modelos para Consultoría (Claude 3.5 Sonnet para Informes vs. GPT-4o para Datos)</h2>
+    <p>En la barra superior de Kiro Chat / Specs, el consultor puede seleccionar el motor según el tipo de entregable:</p>
+    <ul>
+        <li><strong>Claude 3.5 Sonnet (Recomendado para Redacción Ejecutiva e Informes):</strong> Es el modelo con mayor rigor conceptual, mejor prosa empresarial y menor tendencia a inventar datos. Ideal para informes estratégicos, diagnósticos organizativos y propuestas de consultoría.</li>
+        <li><strong>GPT-4o (Recomendado para Tratamiento de Datos y Hojas de Cálculo):</strong> Gran velocidad para procesar tablas complejas, transformar listados de requerimientos o extraer resúmenes ejecutivos a partir de transcripciones de entrevistas.</li>
+    </ul>
+    <p><strong>Alcance realista en Amazon Kiro:</strong> A diferencia de plataformas de enjambre masivo (<code>/swarm</code>), Amazon Kiro opera en VS Code mediante un <strong>único agente asistente sobre tu carpeta</strong>, apoyado por atajos <code>/</code> y modificadores <code>#file</code>, lo que lo hace directo, predecible y seguro para el consultor.</p>
+
+    <h2 id="f2-2">2.2 Modificadores de Enfoque: Cómo dar Contexto a la IA sin Copiar y Pegar</h2>
+    <p>El consultor senior no debe perder el tiempo copiando y pegando fragmentos de documentos en el chat. En su lugar, utiliza los comandos directos de VS Code:</p>
+    <ul>
+        <li><strong><code>#file:entrevistas/acta_direccion.md</code>:</strong> Inyecta el acta exacta de la reunión con el cliente para que el informe refleje sus peticiones literales.</li>
+        <li><strong><code>#selection</code>:</strong> Selecciona con el ratón un párrafo del borrador y pide: <em>"Haz este párrafo más directo y enfocado a un Director Financiero"</em>.</li>
+        <li><strong><code>@workspace</code>:</strong> Pregunta a Amazon Kiro sobre el conjunto de todos los documentos: <em>"@workspace ¿cuáles son los 3 principales riesgos normativos detectados en los informes de auditoría?"</em>.</li>
+    </ul>
+
+    <h2 id="f2-3">2.3 Las 6 Políticas Maestras de Parametrización en el Trabajo Diario</h2>
+    <p>Los parámetros que inyectamos en <code>.vscode/settings.json</code> garantizan una experiencia limpia y ejecutiva:</p>
+    <div class="param-card"><div class="name">1. Edición Directa de Documentos (autoAcceptDelay: 0)</div>Permite que la IA actualice los borradores de tus informes sin obligarte a confirmar palabra por palabra.</div>
+    <div class="param-card"><div class="name">2. Confidencialidad Blindada (debug.filterGitIgnored: true)</div>Asegura que Amazon Kiro jamás lea ni envíe a la nube archivos con datos personales de clientes o información financiera sensible.</div>
+    <div class="param-card"><div class="name">3. Telemetría Desactivada (telemetry: "off")</div>Cumplimiento riguroso de las cláusulas de confidencialidad y secreto profesional de la consultora.</div>
+    <div class="param-card"><div class="name">4. Enfoque Documental Limpio</div>Indexación de archivos Markdown, Word, PDF y HTML, excluyendo carpetas de sistema que ralentizan la máquina.</div>
+    <div class="param-card"><div class="name">5. Modelo de Redacción Calibrado</div>Uso prioritario de Claude 3.5 Sonnet para garantizar un tono ejecutivo sobrio y formal.</div>
+    <div class="param-card"><div class="name">6. Prevalencia de las Reglas (AGENTS.md y .kiro/steering/)</div>Las directivas del manual de estilo de tu empresa tienen prioridad absoluta sobre cualquier sugerencia que la IA formule en el chat.</div>
+
+    <!-- FASE 3 -->
+    <div id="fase3" class="phase-header">FASE 3: PROTOCOLOS DE GOBERNANZA (AGENTS.md y .kiro/steering/)</div>
+
+    <h2 id="f3-1">3.1 Cero Interrupciones (Cero-Submits): Trabajo Desatendido sin Ventanas de Aprobación</h2>
+    <p>En el flujo de trabajo moderno, la IA no debe pedir confirmación por cada línea redactada. Si le pides actualizar la sección de conclusiones de un informe, la IA debe reescribir la sección directamente en el archivo y guardar el cambio. El consultor revisa el resultado final completo con calma en pantalla, eliminando la fatiga de clics.</p>
+
+    <h2 id="f3-2">3.2 El Método de las 3 Preguntas Clave: ¿Cuándo, Cómo y Por Qué Trabajar en Silencio?</h2>
+    <div class="callout-blue">
+        <div class="title">📋 LA OPERATIVA EN SILENCIO ADAPTADA A CONSULTORÍA</div>
+        <p><strong>1. ¿En qué momento se usa?</strong> En toda sesión de redacción, estructuración de informes, análisis de pliegos y preparación de presentaciones.</p>
+        <p><strong>2. ¿Cómo lo usamos?</strong> El consultor plantea la solicitud (ej. <em>"Elabora el Plan de Mitigación de Riesgos a partir de la auditoría"</em>). La IA trabaja en silencio absoluto (sin saludos ni preámbulos vacíos), actualiza el documento final y, al concluir, entrega un reporte claro de lo modificado.</p>
+        <p><strong>3. ¿Por qué lo usamos?</strong> Porque un consultor valora su tiempo. Elimina la charla innecesaria de la IA y permite centrarse en validar si el entregable cumple con las expectativas del cliente.</p>
+    </div>
+
+    <h2 id="f3-3">3.3 Protocolo Cognitivo Elephant-Goldfish: Memoria del Proyecto vs. Revisiones Aisladas</h2>
+    <p>El consultor actúa como el <strong>Elefante</strong>: conserva la memoria de las reuniones, las sensaciones con el cliente y la visión estratégica. Para tareas analíticas intensas (ej. revisar si un informe de 50 páginas tiene incoherencias de fechas), se abre una subsesión limpia (<strong>Goldfish</strong>) que audita el texto con mente fresca y se cierra tras emitir su dictamen, sin saturar la conversación principal.</p>
+
+    <h2 id="f3-4">3.4 Trazabilidad de Versiones y Control de Entregables ([COMANDO XX])</h2>
+    <p>Cada versión del informe o cambio significativo se asocia a un identificador correlativo (ej. <code>[VERSIÓN 04: PLAN DE ACCIÓN]</code>) registrado en GitLab. Si el cliente solicita comparar la versión entregada en la reunión del martes con la del viernes, el consultor puede rastrear con exactitud matemática qué párrafos cambiaron y en qué fecha.</p>
+
+    <h2 id="f3-5">3.5 Cero Trozos de Código Sueltos y Regla «Solo Borradores»</h2>
+    <p>En consultoría (informes, análisis en hojas Excel/CSV, dashboards HTML y despliegues en GitLab Pages), la IA conserva toda la potencia técnica de automatización pero sin obligar a manipular código o parches manuales. Todo lo entregado debe ser <strong>un producto terminado y autónomo</strong>, auditado con <em>Elephant-Goldfish</em>. Además, rige la <strong>Regla de «Solo Borradores»</strong>: Amazon Kiro prepara borradores locales (informes, análisis o propuestas de correo), pero nunca envía ni publica hacia clientes sin tu revisión ejecutiva previa.</p>
+
+    <h2 id="f3-6">3.6 Dashboards Ejecutivos Interactivos en HTML (Generative UI para Clientes y Directores)</h2>
+    <p>Una de las mayores ventajas de esta metodología para un consultor es la generación de <strong>Cuadros de Mando Interactivos (HTML)</strong>. En lugar de enviar un informe estático de 60 páginas que nadie lee, la IA compila una página web interactiva (autónoma, en un único archivo, con diseño corporativo elegante) que incluye:</p>
+    <ul>
+        <li>Filtros interactivos por departamento o fase del proyecto.</li>
+        <li>Matrices de riesgo clicables (rojo / amarillo / verde) con desplegables explicativos.</li>
+        <li>Gráficos visuales de avance de hitos y cronogramas.</li>
+    </ul>
+    <p>Este archivo HTML se puede enviar por correo o abrir directamente en una reunión con un proyector o tablet, causando un impacto profesional extraordinario. Antes de dar por cerrado un dashboard HTML o informe, Amazon Kiro ejecuta una <strong>auto-auditoría previa</strong> (verificando enlaces, estructura y coherencia de datos) para evitar fallos en vivo.</p>
+
+    <h2 id="f3-7">3.7 Publicación Automática en GitLab Pages e Intranet Corporativa sin Servidores</h2>
+    <p>Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<strong>GitLab Pages</strong>). Esto permite que tus directores o tu equipo puedan consultar el estado del proyecto en tiempo real desde cualquier dispositivo simplemente abriendo un enlace web seguro, sin necesidad de configurar servidores ni pagar licencias extra.</p>
+
+    <h2 id="f3-8">3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista</h2>
+    <p><strong>Amazon Kiro</strong> sustituye los prompts largos por una arquitectura modular en <code>.kiro/</code> que evita el <em>impuesto de ventana de contexto</em> (límite estricto de 32 archivos / 100.000 caracteres en referencias estáticas <code>file://</code>):</p>
+    <ul>
+        <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>):</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>.</li>
+        <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
+        <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
+    </ul>
+
+    <div class="kit-box">
+        <div class="kit-title">📦 CONTENIDO DEL KIT UNIVERSAL:</div>
+        <ul>
+            <li><code>.vscode/settings.json</code>: Parámetros de Cero-Submits y confidencialidad precalibrados para consultoría.</li>
+            <li><code>AGENTS.md y .kiro/steering/</code>: Las directivas maestras de estilo, rigor analítico, regla «Solo Borradores» y cero duplicación.</li>
+            <li><code>.kiro/steering/ y .kiro/specs/</code>: <strong>4 Skills reutilizables</strong> listos para usar (<code>/resumen-ejecutivo</code>, <code>/auditar-excel-datos</code>, <code>/dashboard-html</code> y <code>/analizar-gap-requisitos</code>).</li>
+            <li><code>.kiro/steering/analista-gap.md</code> + <code>plantilla_matriz_gap_funcional.csv</code>: <strong>Agente dedicado ya precreado</strong> y plantilla Excel lista para el análisis de Gap Funcional determinista.</li>
+            <li><code>.gitlab-ci.yml</code>: Automatización para publicar dashboards en GitLab Pages.</li>
+            <li><code>desactivar_gobernanza.bat</code>: <strong>El botón de marcha atrás en 1 clic para Windows</strong> (restaura el estado original instantáneamente).</li>
+            <li><code>LEEME_PRIMERO.txt</code>: Guía rápida ejecutiva en 3 pasos explicada sin tecnicismos.</li>
+        </ul>
+
+        <h3 id="f4-2">4.2 Activación Paso a Paso en tu Portátil Corporativo Windows o Mac</h3>
+        <p><strong>• EN WINDOWS CORPORATIVO (3 Pasos):</strong></p>
+        <ol>
+            <li>Crea una carpeta para tu proyecto o piloto (ej. <code>C:\Piloto-Consultoria\</code>) y copia allí el archivo <code>02. WORKSPACE-KIRO-GITLAB-PLANTILLA.zip</code>.</li>
+            <li>Haz clic derecho sobre el ZIP y pulsa en <em>"Extraer todo..."</em> en esa misma carpeta.</li>
+            <li>Abre <strong>VS Code</strong>, ve a <strong>Archivo ➔ Abrir carpeta...</strong> y selecciona esa carpeta.</li>
+        </ol>
+        <p style="font-weight:700; color:#15803d; margin-top:10px;">🎉 ¡Listo! Ya estás en un entorno de consultoría blindado. Amazon Kiro operará de inmediato bajo las reglas de gobernanza sin interferir en tus otros proyectos.</p>
+    </div>
+
+    <h2 id="f4-3">4.3 Matriz Comparativa: La Consultoría Tradicional con IA vs. Metodología Gobernada</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Dimensión del Trabajo</th>
+                <th>Uso Tradicional de Amazon Kiro ('Vibe Coding')</th>
+                <th>Con Metodología de Gobernanza y GitLab</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Fiabilidad de los Datos</strong></td>
+                <td>Riesgo continuo de cifras inventadas o alucinadas por la IA.</td>
+                <td><strong>Trazabilidad Estricta:</strong> La IA se ancla exclusivamente a las fuentes del proyecto.</td>
+            </tr>
+            <tr>
+                <td><strong>Impacto del Entregable</strong></td>
+                <td>Documentos de texto estáticos y áridos de difícil lectura.</td>
+                <td><strong>Generative UI:</strong> Dashboards HTML interactivos para directores y clientes.</td>
+            </tr>
+            <tr>
+                <td><strong>Seguridad de tu Puesto</strong></td>
+                <td>Inseguridad por alterar la configuración global del portátil.</td>
+                <td><strong>Aislamiento Local + Marcha Atrás:</strong> Rollback en 5 segundos sin tocar tu sistema.</td>
+            </tr>
+            <tr>
+                <td><strong>Flujo de Trabajo</strong></td>
+                <td>Pausas continuas pulsando botones de aceptar en cada párrafo.</td>
+                <td><strong>Cero-Submits:</strong> Redacción desatendida y revisión en frío de documentos completos.</td>
+            </tr>
+            <tr>
+                <td><strong>Colaboración en Equipo</strong></td>
+                <td>Archivos dispersos por correo electrónico o carpetas compartidas.</td>
+                <td><strong>GitLab Inmutable + Pages:</strong> Historial de versiones y web privada instantánea.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 id="f4-4">4.4 Capacidades Exclusivas de Antigravity no Disponibles en Amazon Kiro</h2>
+    <p>Aunque <strong>Amazon Kiro</strong> cubre de forma nativa la <em>Divulgación Progresiva</em> (<code>.kiro/steering/</code>), las <em>Especificaciones Deterministas</em> (<code>.kiro/specs/</code>), los <em>Hooks</em> (<code>.kiro/hooks/</code>) y MCP (<code>.kiro/settings/mcp.json</code>), estas capacidades avanzadas de <strong>Google Antigravity 2.0</strong> no están disponibles en Kiro:</p>
+    <ul>
+        <li><strong>Enjambres Multi-Agente Paralelos (<code>/swarm</code>) con <em>Git Worktrees</em>:</strong> Antigravity coordina equipos de especialistas trabajando simultáneamente en copias aisladas y un tablón común; Kiro ejecuta ondas de tareas secuenciales/dependientes dentro de una misma sesión.</li>
+        <li><strong>Orquestación Híbrida Gemini 4 Carbon + Hydrogen:</strong> Alternancia automática entre modelo planificador y ejecutor con ahorro medido del <strong>−24% de cuota</strong> y <strong>+19% de velocidad</strong>.</li>
+        <li><strong>Navegador Autónomo y Comentarios Visuales (<em>Pin &amp; Comment</em>):</strong> Kiro no abre un navegador propio integrado para auditar DOM/WebP en vivo ni permite señalar elementos visuales en pantalla para corregirlos.</li>
+        <li><strong>Agentes Remotos en la Nube y Modo Voz en Paralelo:</strong> Antigravity permite delegar tareas en VMs en la nube con el portátil cerrado y dictar por voz mientras edita.</li>
+        <li><strong>Integración Nativa con Google Workspace, <code>/btw</code>, <code>Cmd+L</code> y <em>Zero-Idle Dispatcher</em>:</strong> La conexión directa con Gmail/Docs/Calendar (<em>Solo Borradores</em>), las consultas laterales y el despertador de coste cero en tokens son propios de Antigravity.</li>
+    </ul>
+
+    <h2 id="f4-5">4.5 Tabla Comparativa de Protocolos de Gobernanza: Antigravity vs. Amazon Kiro</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Protocolo de Gobernanza en Antigravity</th>
+                <th>Implementación Equivalente en Amazon Kiro (Kiro IDE + GitLab)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>1. Reglas Globales (<code>AGENTS.md</code>)</strong></td><td><strong>✅ 100% Implementable:</strong> <code>AGENTS.md y .kiro/steering/</code> en raíz (compatible con GitLab).</td></tr>
+            <tr><td><strong>2. Cero-Submits (<code>.agents/settings.json</code>)</strong></td><td><strong>✅ 100% Implementable:</strong> <code>.vscode/settings.json</code> local sin alterar la config global de TI.</td></tr>
+            <tr><td><strong>3. Trabajo en Silencio y <code>[COMANDO XX]</code></strong></td><td><strong>✅ 100% Implementable:</strong> Directivas en instrucciones + bloques correlativos bash/PowerShell.</td></tr>
+            <tr><td><strong>4. Protocolo <em>Elephant-Goldfish</em></strong></td><td><strong>✅ 100% Implementable:</strong> Hilo principal (Elefante) + agentes/chats limpios (<code>.kiro/agents/*.agent.md</code>).</td></tr>
+            <tr><td><strong>5. Skills y Fábrica de Conocimiento (3 Pilares)</strong></td><td><strong>✅ 100% Implementable:</strong> <code>.kiro/steering/ y .kiro/specs/</code> (<code>/</code>) + <code>#file</code> + indexador BM25 local.</td></tr>
+            <tr><td><strong>6. Blueprint Previo y <em>Scout ➔ Maker ➔ Checker</em></strong></td><td><strong>✅ 100% Implementable:</strong> Contrato JSON/Excel (<code>evidencias ➔ veredictos ➔ Excel</code>) verificable.</td></tr>
+            <tr><td><strong>7. Carpeta Limpia (<em>Zero-Noise</em>) y Monorepo</strong></td><td><strong>✅ 100% Implementable:</strong> Apertura en raíz única o carpeta aislada por piloto privado.</td></tr>
+            <tr><td><strong>8. «Solo Borradores», <em>Generative UI</em> y Pages</strong></td><td><strong>✅ 100% Implementable:</strong> Borradores previos + dashboards HTML publicados en <strong>GitLab Pages</strong>.</td></tr>
+            <tr><td><strong>9. Enjambres (<code>/swarm</code>) y <em>Git Worktrees</em></strong></td><td><strong>❌ No nativo:</strong> Amazon Kiro opera como agente único secuencial (sin tablón paralelo multi-agente).</td></tr>
+            <tr><td><strong>10. Navegador Autónomo, Agentes Remotos y Voz</strong></td><td><strong>❌ No disponible:</strong> Exclusivo de Antigravity (sin <em>Pin &amp; Comment</em>, VMs nube ni dictado paralelo).</td></tr>
+            <tr><td><strong>11. Workspace, <code>/btw</code>, <code>Cmd+L</code>, <em>Orchestrator</em> y <code>/grill-me</code></strong></td><td><strong>❌ No disponible:</strong> Propio de Antigravity (se suple con prompts explícitos en Kiro Chat / Specs).</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        Guía de Gobernanza y Productividad con Amazon Kiro & GitLab para Consultores Senior • Marco Metodológico Corporativo
+    </footer>
+</div>
+</body>
+</html>
