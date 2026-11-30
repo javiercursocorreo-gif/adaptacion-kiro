@@ -149,27 +149,44 @@ def generar_html():
 def generar_pdf():
     doc = SimpleDocTemplate(
         PDF_FILE, pagesize=A4,
-        leftMargin=36, rightMargin=36, topMargin=26, bottomMargin=34
+        leftMargin=38, rightMargin=38, topMargin=32, bottomMargin=38
     )
     styles = getSampleStyleSheet()
-    PAGE_WIDTH = A4[0] - 72
+    PAGE_WIDTH = A4[0] - 76
 
     c_navy = colors.HexColor("#0F172A")
     c_blue = colors.HexColor("#1E40AF")
 
-    title_style = ParagraphStyle("T", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=13.5, leading=16, textColor=c_navy, spaceAfter=2)
-    sub_style = ParagraphStyle("S", parent=styles["Normal"], fontName="Helvetica", fontSize=8.2, leading=10.5, textColor=colors.HexColor("#475569"), spaceAfter=3)
-    h1_style = ParagraphStyle("H1", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9.2, leading=11.5, textColor=c_blue, spaceBefore=4, spaceAfter=2, keepWithNext=True)
-    body_style = ParagraphStyle("B", parent=styles["Normal"], fontName="Helvetica", fontSize=7.4, leading=9.6, textColor=colors.HexColor("#1E293B"), spaceAfter=2)
-    bullet_style = ParagraphStyle("BL", parent=styles["Normal"], fontName="Helvetica", fontSize=7.3, leading=9.4, textColor=colors.HexColor("#1E293B"), leftIndent=10, spaceAfter=1.2)
-    th_style = ParagraphStyle("TH", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.0, leading=9.0, textColor=c_navy)
-    td_style = ParagraphStyle("TD", parent=styles["Normal"], fontName="Helvetica", fontSize=6.8, leading=8.6, textColor=colors.HexColor("#334155"))
-    td_bold = ParagraphStyle("TDB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=6.8, leading=8.6, textColor=c_navy)
+    title_style = ParagraphStyle("T", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=15, leading=18.5, textColor=c_navy, spaceAfter=3)
+    sub_style = ParagraphStyle("S", parent=styles["Normal"], fontName="Helvetica", fontSize=9.2, leading=12.5, textColor=colors.HexColor("#475569"), spaceAfter=5)
+    h1_style = ParagraphStyle("H1", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11, leading=14, textColor=c_blue, spaceBefore=7, spaceAfter=3, keepWithNext=True)
+    body_style = ParagraphStyle("B", parent=styles["Normal"], fontName="Helvetica", fontSize=9.2, leading=12.5, textColor=colors.HexColor("#1E293B"), spaceAfter=3)
+    bullet_style = ParagraphStyle("BL", parent=styles["Normal"], fontName="Helvetica", fontSize=9.0, leading=12.2, textColor=colors.HexColor("#1E293B"), leftIndent=12, spaceAfter=2.5)
+    th_style = ParagraphStyle("TH", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.4, leading=11.0, textColor=c_navy)
+    td_style = ParagraphStyle("TD", parent=styles["Normal"], fontName="Helvetica", fontSize=8.2, leading=10.8, textColor=colors.HexColor("#334155"))
+    td_bold = ParagraphStyle("TDB", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=8.2, leading=10.8, textColor=c_navy)
 
     story = []
     story.append(Paragraph("Procedimiento de Análisis de Gap Funcional Determinista (Amazon Kiro & Excel)", title_style))
-    story.append(Paragraph("<b>Trabajo de Campo · Ingeniería de Requisitos:</b> Comparación controlada de nuevos requisitos de cliente frente al análisis funcional vigente del producto, cálculo exacto de cobertura y control anti-variabilidad.<br/>🌐 <b>Portal oficial siempre actualizado (descarga aquí la última versión de 01, 02 y 03):</b> <a href=\"https://javiercursocorreo-gif.github.io/adaptacion-kiro/\" color=\"#1D4ED8\"><u><b>https://javiercursocorreo-gif.github.io/adaptacion-kiro/ ↗</b></u></a>", sub_style))
-    story.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=0, spaceAfter=5))
+    story.append(Paragraph("<b>Trabajo de Campo · Ingeniería de Requisitos:</b> Comparación controlada de nuevos requisitos de cliente frente al análisis funcional vigente del producto.<br/>🌐 <b>Portal oficial siempre actualizado:</b> <a href=\"https://javiercursocorreo-gif.github.io/adaptacion-kiro/\" color=\"#1D4ED8\"><u><b>https://javiercursocorreo-gif.github.io/adaptacion-kiro/ ↗</b></u></a>", sub_style))
+    story.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=0, spaceAfter=6))
+
+    # Introducción de los 3 documentos de la entrega
+    p_intro = Table([[Paragraph(
+        "<b>📦 Qué incluye esta entrega (3 archivos oficiales):</b><br/>"
+        "• <b>01. PROCEDIMIENTO_GAP_FUNCIONAL_DETERMINISTA_KIRO.pdf</b> (este documento): Manual paso a paso para ejecutar tu comparativa en Excel.<br/>"
+        "• <b>02. WORKSPACE-KIRO-GITLAB-PLANTILLA.zip:</b> Carpeta lista para descomprimir y abrir en Amazon Kiro con toda la configuración ya montada.<br/>"
+        "• <b>03. ARQUITECTURA_Y_SOLUCIONES_KIRO_GITLAB.pdf:</b> Guía Maestra técnica de gobernanza, seguridad, Steering, Hooks y GitLab.",
+        body_style
+    )]], colWidths=[PAGE_WIDTH])
+    p_intro.setStyle(TableStyle([
+        ("BACKGROUND", (0,0), (-1,-1), colors.HexColor("#F8FAFC")),
+        ("BOX", (0,0), (-1,-1), 0.8, colors.HexColor("#94A3B8")),
+        ("TOPPADDING", (0,0), (-1,-1), 5), ("BOTTOMPADDING", (0,0), (-1,-1), 5),
+        ("LEFTPADDING", (0,0), (-1,-1), 8), ("RIGHTPADDING", (0,0), (-1,-1), 8),
+    ]))
+    story.append(p_intro)
+    story.append(Spacer(1, 4))
 
     # Version box
     t_ver = Table([
@@ -203,7 +220,7 @@ def generar_pdf():
         "<b>⚡ Paso 6 — Abrir en Excel y validar (<code>Validado_Humano</code>):</b> Abre <code>plantilla_matriz_gap_funcional.csv</code> en Excel (separador <code>;</code>, fórmula <code>=SI(...)</code>). Todas las filas salen como <code>PENDIENTE</code>. Revisa cada fila: si estás conforme, cambia <code>PENDIENTE</code> por <b><code>APROBADO</code></b> (nada más; si corriges el estado o texto, el <code>%</code> se recalcula solo). Deja en <code>PENDIENTE</code> las que tengan dudas. <b>Guarda manteniendo el formato CSV</b>. Si quieres un Excel bonito con colores para dirección, pídele a Kiro: <i>«Genera un .xlsx formateado a partir de plantilla_matriz_gap_funcional.csv»</i>.<br/>"
         "<b>⚡ Paso 7 — Cuando lleguen nuevos requisitos del cliente (2ª ronda):</b> Copia el nuevo documento en <code>fuentes_datos/01_REQUISITOS_CLIENTE/</code> y vuelve a lanzar el comando del Paso 4. <b>¿Para qué sirvió marcar <code>APROBADO</code>?</b> Las filas <code>APROBADO</code> quedan <b>congeladas</b>: Kiro tiene prohibido tocarlas, así que solo evaluará lo nuevo y lo <code>PENDIENTE</code>.<br/>"
         "<b>⚡ Paso 8 — (Opcional) Modo Alta Precisión y Marcha Atrás:</b> Para desdoblar filas <code>PARCIAL</code> en sub-piezas exactas (<code>REQ-XXXa/b/c</code>), pide: <i>«Convierte las filas PARCIAL en PENDIENTE a Modo Alta Precisión»</i>. Y si en cualquier momento quieres quitar toda la configuración de Kiro de la carpeta, haz doble clic en <code>desactivar_gobernanza.bat</code>.",
-        ParagraphStyle("BSteps", parent=body_style, fontSize=7.8, leading=10.6)
+        ParagraphStyle("BSteps", parent=body_style, fontSize=9.2, leading=12.6)
     )]], colWidths=[PAGE_WIDTH])
     p_run.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,-1), colors.HexColor("#EFF6FF")),
@@ -216,7 +233,7 @@ def generar_pdf():
 
     # 2. Qué viene ya automatizado en el Kit ZIP
     story.append(Paragraph("2. Todo es automático: Qué viene ya preconfigurado en el Kit ZIP (No tienes que hacer nada)", h1_style))
-    p_ok = Table([[Paragraph("<b>🧩 Cero configuración manual:</b> No tienes que programar ni montar las reglas que se explican en los puntos 3 a 6 de la página siguiente. La guía <code>.kiro/steering/analista-gap.md</code>, los requisitos en EARS (<code>.kiro/specs/gap-funcional/</code>), el hook de control en <code>.kiro/hooks/</code> y la plantilla <code>plantilla_matriz_gap_funcional.csv</code> cargan automáticamente al abrir la carpeta en Amazon Kiro.", ParagraphStyle("BAuto", parent=body_style, fontSize=8.0, leading=10.8))]], colWidths=[PAGE_WIDTH])
+    p_ok = Table([[Paragraph("<b>🧩 Cero configuración manual:</b> No tienes que programar ni montar las reglas que se explican en los puntos 3 a 6 de la página siguiente. La guía <code>.kiro/steering/analista-gap.md</code>, los requisitos en EARS (<code>.kiro/specs/gap-funcional/</code>), el hook de control en <code>.kiro/hooks/</code> y la plantilla <code>plantilla_matriz_gap_funcional.csv</code> cargan automáticamente al abrir la carpeta en Amazon Kiro.", ParagraphStyle("BAuto", parent=body_style, fontSize=9.2, leading=12.6))]], colWidths=[PAGE_WIDTH])
     p_ok.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,-1), colors.HexColor("#F0FDF4")),
         ("BOX", (0,0), (-1,-1), 0.8, colors.HexColor("#16A34A")),
