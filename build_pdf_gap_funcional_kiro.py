@@ -168,7 +168,7 @@ def generar_pdf():
 
     story = []
     story.append(Paragraph("Procedimiento de Análisis de Gap Funcional Determinista (Amazon Kiro & Excel)", title_style))
-    story.append(Paragraph("<b>Trabajo de Campo · Ingeniería de Requisitos:</b> Comparación controlada de nuevos requisitos de cliente frente al análisis funcional vigente del producto, cálculo exacto de cobertura y control anti-variabilidad.", sub_style))
+    story.append(Paragraph("<b>Trabajo de Campo · Ingeniería de Requisitos:</b> Comparación controlada de nuevos requisitos de cliente frente al análisis funcional vigente del producto, cálculo exacto de cobertura y control anti-variabilidad.<br/>🌐 <b>Portal oficial siempre actualizado (descarga aquí la última versión de 01, 02 y 03):</b> <a href=\"https://javiercursocorreo-gif.github.io/adaptacion-kiro/\" color=\"#1D4ED8\"><u><b>https://javiercursocorreo-gif.github.io/adaptacion-kiro/ ↗</b></u></a>", sub_style))
     story.append(HRFlowable(width="100%", thickness=1, color=c_blue, spaceBefore=0, spaceAfter=5))
 
     # Version box
