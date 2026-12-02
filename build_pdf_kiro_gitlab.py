@@ -369,6 +369,12 @@ def generar_html():
         </thead>
         <tbody>
             <tr>
+                <td><span class="version-tag">v1.1</span></td>
+                <td>02/12/2026</td>
+                <td>Marco Gobernanza IA</td>
+                <td><strong>Actualización Incremental Compatible (sin cambios estructurales):</strong> Incorporado en sección <code>3.8</code> el flujo diario ágil en IDE (apertura directa de carpeta raíz sin proyectos paralelos y rotación a chat nuevo al llenarse el contexto) y destacada la identidad propia del protocolo <b>Roast Room</b>. Mantiene 100% de compatibilidad con la entrega <code>v1.0</code>.</td>
+            </tr>
+            <tr>
                 <td><span class="version-tag">v1.0</span></td>
                 <td>30/11/2026</td>
                 <td>Marco Gobernanza IA</td>
@@ -893,6 +899,7 @@ def compilar_pdf_reportlab():
 
     t_version_data = [
         [Paragraph("Versión", ver_header), Paragraph("Fecha", ver_header), Paragraph("Responsable", ver_header), Paragraph("Descripción Detallada del Cambio y Alcance de la Versión", ver_header)],
+        [Paragraph("<b>v1.1</b>", ver_cell_bold), Paragraph("02/12/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Actualización Incremental Compatible (sin cambios estructurales):</b> Añadido en sección <code>3.8</code> el flujo diario ágil en IDE (solo carpeta raíz sin proyectos paralelos y rotación a chat nuevo al saturarse el contexto) y destacado <b>Roast Room</b> como protocolo propio. 100% compatible con <code>v1.0</code>.", ver_cell)],
         [Paragraph("<b>v1.0</b>", ver_cell_bold), Paragraph("30/11/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Edición Inicial Oficial Entregada:</b> Adaptación íntegra para Consultoría Senior (+65). Arquitectura nativa <b>Amazon Kiro</b> (<code>AGENTS.md</code>, <code>.kiro/steering/</code>, <code>.kiro/specs/</code>, <code>.kiro/hooks/</code>, <code>.kiro/settings/mcp.json</code>); Divulgación Progresiva y Specs; anti-patrón <i>Dependency Rabbit Hole</i>; 4 Frenos de Git; script rollback 5 seg; y GitLab Pages.<br/>🌐 <b>Versión viva online siempre actualizada:</b> <a href=\"https://javiercursocorreo-gif.github.io/adaptacion-kiro/ARQUITECTURA_Y_SOLUCIONES_KIRO_GITLAB.html\" color=\"#1d4ed8\"><u><b>https://javiercursocorreo-gif.github.io/adaptacion-kiro ↗</b></u></a>", ver_cell)]
     ]
     t_version = Table(t_version_data, colWidths=[45, 60, 95, 323.27])
@@ -1233,7 +1240,7 @@ def compilar_pdf_reportlab():
     story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo para tus directivos y equipo sin necesidad de configurar servidores web manuales ni pagar licencias extra.", body_style))
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
-    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, consejo crítico multi-experto de 7 perfiles reales en 3 rondas con veredicto puntuado para decisiones estratégicas).", body_style))
+    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo de gobernanza propio <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, consejo crítico multi-experto de 7 perfiles reales en 3 rondas con veredicto puntuado para decisiones estratégicas). <b>Flujo diario en el IDE:</b> abre directamente la carpeta raíz (sin crear proyectos paralelos) y abre un <b>chat nuevo</b> cuando el hilo actual se llene de contexto para mantener máxima velocidad apoyándote en <code>AGENTS.md</code> y <code>.kiro/steering/</code>.", body_style))
 
     # PAGE 5: FASE 4 PUESTA EN MARCHA Y MATRIZ
     story.append(Paragraph("FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)", phase_style))
