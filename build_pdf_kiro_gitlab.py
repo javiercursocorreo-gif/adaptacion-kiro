@@ -369,6 +369,12 @@ def generar_html():
         </thead>
         <tbody>
             <tr>
+                <td><span class="version-tag">v1.4</span></td>
+                <td>03/12/2026</td>
+                <td>Marco Gobernanza IA</td>
+                <td><strong>Actualización Incremental Compatible (sin cambios estructurales):</strong> Incorporado el sistema <b>Core Vivo en 3 Capas</b> para actualización automática de los ficheros críticos de Kiro (<code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code>) desde GitHub Pages sin tocar datos del usuario: <b>Capa 1</b> automática diaria/al arrancar (0 tokens), <b>Capa 2</b> por chat («Actualiza mi Core») y <b>Capa 3</b> manual desde <code>index.html</code>. Mantiene 100% de compatibilidad con <code>v1.0</code>–<code>v1.3</code>.</td>
+            </tr>
+            <tr>
                 <td><span class="version-tag">v1.3</span></td>
                 <td>03/12/2026</td>
                 <td>Marco Gobernanza IA</td>
@@ -672,6 +678,7 @@ def generar_html():
         <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
         <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Agent Evals ligeros, Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito), actuando como <strong>Agent Evals ligeros</strong> post-edición (verificación determinista de enlaces, sintaxis HTML y coherencia antes de cerrar). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
         <li><strong>Consejo Crítico Multi-Experto (<code>.kiro/steering/roast-room.md</code>):</strong> Skill con <code>inclusion: auto</code> (invocable también con <code>/roast-room</code>) con dos modos: <strong>Modo A</strong> (perfiles reales de negocio/inversión: Bezos, Buffett, Graham, Hormozi, Gary V, Martell, Wickman) y <strong>Modo B</strong> (5 arquetipos universales: Escéptico, Primeros Principios, Expansionista, Externo, Ejecutor + Presidente) para cualquier decisión cotidiana o técnica en 3 rondas con veredicto puntuado.</li>
+        <li><strong>Actualización Viva del Core en 3 Capas (<code>core_vivo/</code>):</strong> <code>actualizar_core_kiro.py</code> mantiene al día <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages sin tocar jamás <code>fuentes_datos/</code> ni <code>informes/</code>: <strong>Capa 1</strong> automática diaria a las 09:00 / al arrancar (0 tokens, vía <code>activar_actualizacion_diaria</code>), <strong>Capa 2</strong> en chat diciendo <em>«Actualiza mi Core»</em>, y <strong>Capa 3</strong> manual desde el portal.</li>
     </ul>
 
     <div class="kit-box">
@@ -911,6 +918,7 @@ def compilar_pdf_reportlab():
 
     t_version_data = [
         [Paragraph("Versión", ver_header), Paragraph("Fecha", ver_header), Paragraph("Responsable", ver_header), Paragraph("Descripción Detallada del Cambio y Alcance de la Versión", ver_header)],
+        [Paragraph("<b>v1.4</b>", ver_cell_bold), Paragraph("03/12/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Actualización Incremental Compatible (sin cambios estructurales):</b> Incorporado el sistema <b>Core Vivo en 3 Capas</b> (<code>actualizar_core_kiro.py</code> + <code>core_vivo/</code> en GitHub Pages) para actualizar <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> automáticamente cada mañana (0 tokens), bajo demanda («Actualiza mi Core») o manualmente desde el portal sin tocar datos del usuario. 100% compatible con <code>v1.0</code>–<code>v1.3</code>.", ver_cell)],
         [Paragraph("<b>v1.3</b>", ver_cell_bold), Paragraph("03/12/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Actualización Incremental Compatible (sin cambios estructurales):</b> Incorporados en sección <code>3.8</code> y mapa (<code>3.6</code>/<code>3.8</code>) los protocolos de <b>Poda de Steering (Nivel 6)</b> y <b>Agent Evals ligeros</b> post-edición vía Hooks/Checker. 100% compatible con <code>v1.0</code>–<code>v1.2</code>.", ver_cell)],
         [Paragraph("<b>v1.2</b>", ver_cell_bold), Paragraph("03/12/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Actualización Incremental Compatible (sin cambios estructurales):</b> Ampliado <b>Roast Room</b> con <b>Modo B (5 Arquetipos + Presidente)</b> e incorporado en sección <code>3.8</code> y mapa <code>3.6</code> el protocolo <b>Video/Fuente-to-Skill</b> (materializar metodologías aprobadas en <code>.kiro/steering/&lt;nombre&gt;.md</code>). 100% compatible con <code>v1.0</code> y <code>v1.1</code>.", ver_cell)],
         [Paragraph("<b>v1.1</b>", ver_cell_bold), Paragraph("02/12/2026", ver_cell), Paragraph("Marco Gobernanza IA", ver_cell), Paragraph("<b>Actualización Incremental Compatible (sin cambios estructurales):</b> Añadido en sección <code>3.8</code> el flujo diario ágil en IDE (solo carpeta raíz sin proyectos paralelos y rotación a chat nuevo al saturarse el contexto) y destacado <b>Roast Room</b> como protocolo propio. 100% compatible con <code>v1.0</code>.", ver_cell)],
@@ -1254,7 +1262,7 @@ def compilar_pdf_reportlab():
     story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo para tus directivos y equipo sin necesidad de configurar servidores web manuales ni pagar licencias extra.", body_style))
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
-    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Cuando un vídeo o guía enseñe una metodología completa reutilizable, tras aprobarse se materializa en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code> (<b>Video/Fuente-to-Skill</b>), aplicando <b>Poda periódica (Nivel 6)</b> para retirar reglas redundantes dentro del límite de 32 archivos. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>, actuando como <b>Agent Evals ligeros</b> post-edición), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo de gobernanza propio <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, con <b>Modo A</b> de perfiles reales de negocio y <b>Modo B</b> de 5 arquetipos universales + Presidente en 3 rondas con veredicto puntuado). <b>Flujo diario en el IDE:</b> abre directamente la carpeta raíz (sin crear proyectos paralelos) y abre un <b>chat nuevo</b> cuando el hilo actual se llene de contexto para mantener máxima velocidad apoyándote en <code>AGENTS.md</code> y <code>.kiro/steering/</code>.", body_style))
+    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Cuando un vídeo o guía enseñe una metodología completa reutilizable, tras aprobarse se materializa en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code> (<b>Video/Fuente-to-Skill</b>), aplicando <b>Poda periódica (Nivel 6)</b> para retirar reglas redundantes dentro del límite de 32 archivos. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>, actuando como <b>Agent Evals ligeros</b> post-edición), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo de gobernanza propio <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, con <b>Modo A</b> de perfiles reales de negocio y <b>Modo B</b> de 5 arquetipos universales + Presidente en 3 rondas con veredicto puntuado). Además, el sistema <b>Core Vivo en 3 Capas</b> (<code>actualizar_core_kiro.py</code>) actualiza automáticamente <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages cada mañana (0 tokens), diciendo <i>«Actualiza mi Core»</i> o desde el portal, sin tocar datos locales. <b>Flujo diario en el IDE:</b> abre directamente la carpeta raíz (sin crear proyectos paralelos) y abre un <b>chat nuevo</b> cuando el hilo actual se llene de contexto para mantener máxima velocidad apoyándote en <code>AGENTS.md</code> y <code>.kiro/steering/</code>.", body_style))
 
     # PAGE 5: FASE 4 PUESTA EN MARCHA Y MATRIZ
     story.append(Paragraph("FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)", phase_style))
@@ -1414,6 +1422,9 @@ def empaquetar_plantilla_zip():
 ## 4. REGLA «SOLO BORRADORES» Y LOS 4 FRENOS DE GIT
 - Prepara siempre borradores locales en `informes/` antes de publicar en GitLab Pages o enviar a clientes.
 - En entregables críticos: revisión humana antes de merge, validación de fórmulas/enlaces y despliegue controlado.
+
+## 5. ACTUALIZACIÓN VIVA DEL CORE (CAPA 2 BAJO DEMANDA)
+- Cuando el usuario diga *"Actualiza mi Core"* o *"Comprueba actualizaciones del Core"*, ejecuta `python3 actualizar_core_kiro.py` y resume qué ficheros de gobernanza se han actualizado (sin tocar `fuentes_datos/` ni `informes/`).
 """
     with open(os.path.join(temp_dir, "AGENTS.md"), "w", encoding="utf-8") as f:
         f.write(agents_md)
@@ -1582,6 +1593,149 @@ pause
 """
     with open(os.path.join(temp_dir, "desactivar_gobernanza.bat"), "w", encoding="utf-8") as f:
         f.write(bat_content)
+
+    # 11. Sistema Core Vivo en 3 Capas (VERSION_CORE_KIRO.txt + actualizar_core_kiro.py + programadores diarios)
+    version_core_txt = "1.4|03/12/2026|Core Vivo 3 Capas + Skills verifica/relevo + Roast Room Modo B\n"
+    with open(os.path.join(temp_dir, "VERSION_CORE_KIRO.txt"), "w", encoding="utf-8") as f:
+        f.write(version_core_txt)
+
+    updater_py = '''#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Actualizador del Core Vivo para Amazon Kiro (3 Capas: Automática, Chat y Manual).
+Actualiza únicamente AGENTS.md, .kiro/steering/ y .kiro/hooks/ desde GitHub Pages,
+sin tocar jamás fuentes_datos/, informes/ ni plantilla_matriz_gap_funcional.csv.
+Uso: python3 actualizar_core_kiro.py [--forzar]
+"""
+import argparse
+import os
+import urllib.request
+
+BASE_URL = "https://javiercursocorreo-gif.github.io/adaptacion-kiro/core_vivo"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+ARCHIVOS_CORE = [
+    "AGENTS.md",
+    ".kiro/steering/gobernanza.md",
+    ".kiro/steering/analista-gap.md",
+    ".kiro/steering/roast-room.md",
+    ".kiro/steering/verifica.md",
+    ".kiro/steering/relevo.md",
+    ".kiro/hooks/validar-entregables.json",
+]
+
+
+def descargar_texto(url):
+    req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return resp.read().decode("utf-8")
+
+
+def leer_version_local():
+    p = os.path.join(BASE_DIR, "VERSION_CORE_KIRO.txt")
+    if not os.path.exists(p):
+        return ""
+    with open(p, "r", encoding="utf-8") as f:
+        return f.read().strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Actualiza el Core Vivo de Kiro")
+    parser.add_argument("--forzar", action="store_true", help="Fuerza la descarga aunque la versión coincida")
+    args = parser.parse_args()
+
+    try:
+        remota = descargar_texto(f"{BASE_URL}/VERSION_CORE_KIRO.txt").strip()
+    except Exception as exc:
+        print(f"[AVISO] No se pudo consultar GitHub Pages: {exc}")
+        return
+
+    local = leer_version_local()
+    if not args.forzar and remota == local:
+        print(f"[OK] Tu Core Kiro ya está en la última versión ({remota.split('|')[0]}).")
+        return
+
+    print(f"[ACTUALIZANDO] Nueva versión disponible: {remota}")
+    actualizados = 0
+    for rel in ARCHIVOS_CORE:
+        destino = os.path.join(BASE_DIR, rel)
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        try:
+            contenido = descargar_texto(f"{BASE_URL}/{rel}")
+            with open(destino, "w", encoding="utf-8") as f:
+                f.write(contenido)
+            actualizados += 1
+            print(f"  + Actualizado: {rel}")
+        except Exception as exc:
+            print(f"  ! Error descargando {rel}: {exc}")
+
+    with open(os.path.join(BASE_DIR, "VERSION_CORE_KIRO.txt"), "w", encoding="utf-8") as f:
+        f.write(remota + "\\n")
+
+    print(f"[LISTO] {actualizados} ficheros del Core actualizados sin tocar tus datos.")
+
+
+if __name__ == "__main__":
+    main()
+'''
+    with open(os.path.join(temp_dir, "actualizar_core_kiro.py"), "w", encoding="utf-8") as f:
+        f.write(updater_py)
+
+    bat_auto = """@echo off
+echo Programando actualizacion automatica diaria del Core Kiro (09:00 y al iniciar sesion)...
+set "SCRIPT=%~dp0actualizar_core_kiro.py"
+schtasks /Create /TN "KiroCoreVivo_Diario" /TR "python \\"%SCRIPT%\\"" /SC DAILY /ST 09:00 /F >nul 2>&1
+schtasks /Create /TN "KiroCoreVivo_Inicio" /TR "python \\"%SCRIPT%\\"" /SC ONLOGON /F >nul 2>&1
+python "%SCRIPT%"
+echo [OK] Actualizacion automatica activada (0 tokens).
+pause
+"""
+    with open(os.path.join(temp_dir, "activar_actualizacion_diaria.bat"), "w", encoding="utf-8") as f:
+        f.write(bat_auto)
+
+    cmd_mac = """#!/bin/bash
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PLIST="$HOME/Library/LaunchAgents/com.kiro.corevivo.plist"
+mkdir -p "$HOME/Library/LaunchAgents"
+cat > "$PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.kiro.corevivo</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/python3</string><string>$DIR/actualizar_core_kiro.py</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+</dict>
+</plist>
+EOF
+launchctl unload "$PLIST" 2>/dev/null || true
+launchctl load "$PLIST"
+/usr/bin/python3 "$DIR/actualizar_core_kiro.py"
+echo "[OK] Actualizacion automatica diaria (09:00 y arranque) activada."
+"""
+    with open(os.path.join(temp_dir, "activar_actualizacion_diaria_mac.command"), "w", encoding="utf-8") as f:
+        f.write(cmd_mac)
+
+    # 12. Publicar espejo limpio en BASE_DIR/core_vivo/ para GitHub Pages
+    core_vivo_dir = os.path.join(BASE_DIR, "core_vivo")
+    if os.path.exists(core_vivo_dir):
+        shutil.rmtree(core_vivo_dir)
+    os.makedirs(os.path.join(core_vivo_dir, ".kiro", "steering"), exist_ok=True)
+    os.makedirs(os.path.join(core_vivo_dir, ".kiro", "hooks"), exist_ok=True)
+    for rel in [
+        "VERSION_CORE_KIRO.txt",
+        "actualizar_core_kiro.py",
+        "AGENTS.md",
+        ".kiro/steering/gobernanza.md",
+        ".kiro/steering/analista-gap.md",
+        ".kiro/steering/roast-room.md",
+        ".kiro/steering/verifica.md",
+        ".kiro/steering/relevo.md",
+        ".kiro/hooks/validar-entregables.json",
+    ]:
+        shutil.copy2(os.path.join(temp_dir, rel), os.path.join(core_vivo_dir, rel))
+    print(f"✅ Carpeta Core Vivo publicada para GitHub Pages: {core_vivo_dir}", flush=True)
 
     if os.path.exists(ZIP_FILE):
         os.remove(ZIP_FILE)
