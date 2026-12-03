@@ -290,11 +290,11 @@
       },
       {
         id: "3.6",
-        short: "Steering, Skills y Video-to-Skill",
-        title: "3.6 Steering Modulares (.kiro/steering/) y Video/Fuente-to-Skill",
+        short: "Steering, Poda y Video-to-Skill",
+        title: "3.6 Steering Modulares, Poda (Nivel 6) y Video/Fuente-to-Skill",
         color: "#38bdf8",
-        problem: "Evita repetir prompts largos, el Context Window Tax y que metodologías valiosas de vídeos o guías queden en resúmenes pasivos.",
-        how: "Carga instrucciones por contexto (always | fileMatch | auto | manual, máx. 32 archivos) y materializa metodologías completas aprobadas en nuevos ficheros .kiro/steering/<nombre>.md reutilizables.",
+        problem: "Evita repetir prompts largos, acumulación de reglas redundantes (tope 32) y que metodologías valiosas queden en resúmenes pasivos.",
+        how: "Carga instrucciones por contexto (always | fileMatch | auto | manual), poda periódicamente las que sobran y materializa metodologías aprobadas en .kiro/steering/<nombre>.md.",
         where: ".kiro/steering/ (analista-gap.md, roast-room.md, etc.)."
       },
       {
@@ -308,12 +308,12 @@
       },
       {
         id: "3.8",
-        short: "Hooks Deterministas",
-        title: "3.8 Hooks Deterministas (Bloqueo exit 2)",
+        short: "Hooks + Agent Evals",
+        title: "3.8 Hooks Deterministas (exit 2) y Agent Evals Ligeros",
         color: "#34d399",
-        problem: "Evita que un agente dé por válido un informe o código que incumple criterios mínimos.",
-        how: "Ejecuta validaciones automáticas antes/después de editar y bloquea con exit 2 si falla la regla.",
-        where: ".kiro/hooks/."
+        problem: "Evita que un agente dé por válido un informe o código que incumple criterios mínimos o enlaces rotos.",
+        how: "Ejecuta validaciones automáticas post-edición (Agent Evals ligeros: sintaxis, enlaces, coherencia) y bloquea con exit 2 si falla la regla.",
+        where: ".kiro/hooks/ + Checker."
       },
       {
         id: "3.9",

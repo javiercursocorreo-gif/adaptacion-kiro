@@ -307,6 +307,12 @@
         </thead>
         <tbody>
             <tr>
+                <td><span class="version-tag">v1.3</span></td>
+                <td>03/12/2026</td>
+                <td>Marco Gobernanza IA</td>
+                <td><strong>Actualización Incremental Compatible (sin cambios estructurales):</strong> Incorporados en sección <code>3.8</code> y mapa (<code>3.6</code>/<code>3.8</code>) los protocolos de <b>Poda de Steering (Nivel 6)</b> (retirar/fusionar reglas redundantes dentro del tope de 32 archivos) y <b>Agent Evals ligeros</b> (auto-verificación determinista post-edición vía Hooks/Checker). Mantiene 100% de compatibilidad con <code>v1.0</code>–<code>v1.2</code>.</td>
+            </tr>
+            <tr>
                 <td><span class="version-tag">v1.2</span></td>
                 <td>03/12/2026</td>
                 <td>Marco Gobernanza IA</td>
@@ -600,9 +606,9 @@
     <h2 id="f3-8">3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista</h2>
     <p><strong>Amazon Kiro</strong> sustituye los prompts largos por una arquitectura modular en <code>.kiro/</code> que evita el <em>impuesto de ventana de contexto</em> (límite estricto de 32 archivos / 100.000 caracteres en referencias estáticas <code>file://</code>):</p>
     <ul>
-        <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>) y Conversión Video/Fuente-to-Skill:</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>. Cuando un vídeo, tutorial o guía enseñe una metodología completa reutilizable, tras evaluarla y aprobarse se materializa directamente en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code>.</li>
+        <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>), Poda (Nivel 6) y Conversión Video/Fuente-to-Skill:</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>. Cuando un vídeo, tutorial o guía enseñe una metodología completa reutilizable, tras evaluarla y aprobarse se materializa directamente en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code>, aplicando además <strong>Poda periódica (Nivel 6)</strong> para retirar o fusionar ficheros redundantes dentro del límite de 32 archivos.</li>
         <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
-        <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
+        <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Agent Evals ligeros, Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito), actuando como <strong>Agent Evals ligeros</strong> post-edición (verificación determinista de enlaces, sintaxis HTML y coherencia antes de cerrar). Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4, y <strong>Kiro Powers</strong> carga herramientas MCP bajo demanda.</li>
         <li><strong>Consejo Crítico Multi-Experto (<code>.kiro/steering/roast-room.md</code>):</strong> Skill con <code>inclusion: auto</code> (invocable también con <code>/roast-room</code>) con dos modos: <strong>Modo A</strong> (perfiles reales de negocio/inversión: Bezos, Buffett, Graham, Hormozi, Gary V, Martell, Wickman) y <strong>Modo B</strong> (5 arquetipos universales: Escéptico, Primeros Principios, Expansionista, Externo, Ejecutor + Presidente) para cualquier decisión cotidiana o técnica en 3 rondas con veredicto puntuado.</li>
     </ul>
 
