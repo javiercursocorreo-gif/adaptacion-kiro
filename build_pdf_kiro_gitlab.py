@@ -1461,6 +1461,35 @@ Actúa como Presidente del Consejo (Chair). No defiendas ningún bando ni invent
     with open(os.path.join(temp_dir, ".kiro", "steering", "roast-room.md"), "w", encoding="utf-8") as f:
         f.write(steering_roast)
 
+    # 4c. .kiro/steering/verifica.md (auditoría factual con fuentes primarias)
+    steering_verifica = """---
+inclusion: auto
+name: verifica
+description: Audita afirmaciones factuales (fechas, precios, compatibilidades, límites, cuotas) en borradores o informes antes de publicarlos, entregando tabla de verificación y párrafos exactos para sustituir.
+---
+# Verifica: Auditoría Factual con Fuentes Primarias
+1. Extrae afirmaciones comprobables separándolas de opiniones y ejemplos. Prioriza datos sensibles al tiempo.
+2. Contrasta con fuentes primarias u oficiales (no uses un snippet de buscador como prueba definitiva si existe fuente original).
+3. Clasifica cada punto: `Verificada | Necesita matiz | Incorrecta | No verificable`.
+4. Entrega tabla resumen (Afirmación, Veredicto, Evidencia, Fuente URL+fecha, Riesgo, Corrección) + únicamente los párrafos a sustituir listos para copiar + dudas abiertas. Nunca inventes fuentes.
+"""
+    with open(os.path.join(temp_dir, ".kiro", "steering", "verifica.md"), "w", encoding="utf-8") as f:
+        f.write(steering_verifica)
+
+    # 4d. .kiro/steering/relevo.md (paquete autónomo de traspaso entre IAs o chats)
+    steering_relevo = """---
+inclusion: auto
+name: relevo
+description: Empaqueta un proyecto en un documento autónomo listo para pegar al cambiar de IA, abrir un chat limpio o pedir una comparación independiente sin sesgo.
+---
+# Relevo: Paquete Autónomo de Traspaso
+1. Infiere el modo: `Continuar | Comparación independiente | Crítica | Contexto limpio`.
+2. Genera un bloque único con: objetivo, entregable, estado actual (hechos vs. supuestos), decisiones aprobadas, restricciones, archivos a adjuntar, trabajo pendiente y siguiente acción exacta.
+3. En modo `Comparación independiente`, omite la respuesta o conclusiones actuales para no sesgar a la otra IA. Nunca incluyas contraseñas ni claves.
+"""
+    with open(os.path.join(temp_dir, ".kiro", "steering", "relevo.md"), "w", encoding="utf-8") as f:
+        f.write(steering_relevo)
+
     # 5. .kiro/specs/gap-funcional/ (Spec-Driven Development)
     with open(os.path.join(temp_dir, ".kiro", "specs", "gap-funcional", "requirements.md"), "w", encoding="utf-8") as f:
         f.write("# Requisitos: Análisis de Gap Funcional Determinista\n\n- Comparar nuevos requisitos en `fuentes_datos/` contra análisis funcionales vigentes.\n- Generar `plantilla_matriz_gap_funcional.csv` listo para abrir en Excel con `;`.\n")
