@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa Mental • Protocolos de Gobernanza en Amazon Kiro</title>
+  <title>Mapa Mental Maestro • Protocolos Amazon Kiro & GitLab</title>
   <style>
     :root {
       --bg: #070b14;
@@ -50,9 +50,9 @@
     .back-btn:hover { background: rgba(56,189,248,0.2); border-color: var(--blue); }
     .pill {
       display: inline-block;
-      background: rgba(192,132,252,0.15);
-      color: var(--purple);
-      border: 1px solid rgba(192,132,252,0.4);
+      background: rgba(56,189,248,0.15);
+      color: var(--blue);
+      border: 1px solid rgba(56,189,248,0.4);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.76rem;
@@ -63,7 +63,7 @@
     h1 {
       font-size: 1.55rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #fff 25%, #38bdf8 65%, #c084fc 100%);
+      background: linear-gradient(135deg, #fff 25%, #38bdf8 65%, #34d399 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -78,84 +78,65 @@
       gap: 22px;
       align-items: start;
     }
-    @media (max-width: 980px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
     .mindmap-box {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.09);
       border-radius: 22px;
-      padding: 20px;
+      padding: 24px;
       position: relative;
-      min-height: 620px;
+      min-height: 580px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-    svg.lines {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .core-hub {
       position: relative;
       z-index: 3;
-      width: 196px;
-      height: 196px;
+      width: 210px;
+      height: 210px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 85%);
-      border: 2.5px solid var(--cyan);
-      box-shadow: 0 0 38px rgba(6,182,212,0.35);
+      border: 2.5px solid var(--blue);
+      box-shadow: 0 0 38px rgba(56,189,248,0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 18px;
     }
-    .core-hub .ico { font-size: 2.1rem; margin-bottom: 6px; }
-    .core-hub h2 { font-size: 1rem; font-weight: 800; color: #fff; line-height: 1.25; }
-    .core-hub span { font-size: 0.76rem; color: var(--cyan); font-weight: 700; margin-top: 4px; }
+    .core-hub .ico { font-size: 2.2rem; margin-bottom: 6px; }
+    .core-hub h2 { font-size: 1.05rem; font-weight: 800; color: #fff; line-height: 1.25; }
+    .core-hub span { font-size: 0.78rem; color: var(--blue); font-weight: 700; margin-top: 6px; }
 
-    .node-btn {
+    .branch-card {
       position: absolute;
       z-index: 4;
       transform: translate(-50%, -50%);
-      background: rgba(15, 23, 42, 0.95);
-      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid rgba(148, 163, 184, 0.35);
       color: #f1f5f9;
-      border-radius: 14px;
-      padding: 9px 13px;
-      width: 172px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      width: 245px;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
     }
-    .node-btn:hover, .node-btn.active {
+    .branch-card:hover, .branch-card.active {
       border-color: var(--node-color, var(--blue));
       background: rgba(30, 41, 59, 0.98);
-      transform: translate(-50%, -50%) scale(1.05);
-      box-shadow: 0 0 22px rgba(56,189,248,0.35);
+      transform: translate(-50%, -50%) scale(1.04);
+      box-shadow: 0 0 28px rgba(56,189,248,0.3);
     }
-    .node-id {
-      display: inline-block;
-      font-family: ui-monospace, monospace;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--node-color, var(--blue));
-      margin-bottom: 2px;
-    }
-    .node-name {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
+    .branch-tag { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 800; color: var(--node-color, var(--blue)); margin-bottom: 5px; }
+    .branch-title { display: block; font-size: 1rem; font-weight: 800; line-height: 1.28; margin-bottom: 6px; }
+    .branch-sub { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+    .branch-go { display: inline-block; margin-top: 10px; font-size: 0.78rem; font-weight: 800; color: var(--node-color, var(--blue)); }
 
     .detail-panel {
       background: var(--card);
@@ -177,170 +158,127 @@
       padding: 4px 12px;
       border-radius: 999px;
       background: rgba(56,189,248,0.15);
-      color: var(--blue);
       border: 1px solid rgba(56,189,248,0.4);
     }
-    .detail-title { font-size: 1.32rem; font-weight: 800; color: #fff; line-height: 1.3; }
-    .detail-block {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
+    .detail-title { font-size: 1.35rem; font-weight: 800; color: #fff; line-height: 1.3; }
+    .detail-block { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; }
+    .detail-block h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--cyan); margin-bottom: 8px; }
+    .detail-block p, .detail-block li { font-size: 0.92rem; color: #e2e8f0; line-height: 1.5; }
+    .detail-block ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #38bdf8;
+      color: #082f49;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      transition: filter 0.15s;
     }
-    .detail-block h3 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
-    .detail-block p { font-size: 0.94rem; color: #e2e8f0; line-height: 1.55; }
+    .open-btn:hover { filter: brightness(1.1); }
 
-    @media (max-width: 760px) {
-      .mindmap-box { min-height: auto; flex-direction: column; gap: 12px; }
+    @media (max-width: 780px) {
+      .mindmap-box { min-height: auto; flex-direction: column; gap: 14px; }
       svg.lines { display: none; }
-      .node-btn { position: static; transform: none; width: 100%; }
-      .node-btn:hover, .node-btn.active { transform: none; }
+      .branch-card { position: static; transform: none; width: 100%; }
+      .branch-card:hover, .branch-card.active { transform: none; }
     }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <span class="pill">ENTORNO CORPORATIVO · AMAZON KIRO &amp; GITLAB</span>
-      <h1>Mapa Mental: Protocolos de Gobernanza en Kiro</h1>
+      <span class="pill">NIVEL 1 · MAPA MAESTRO POR AGRUPACIONES (AMAZON KIRO &amp; GITLAB)</span>
+      <h1>Mapa Mental: Protocolos Corporativos Kiro</h1>
     </div>
-    <a class="back-btn" href="index.html">◀ Volver al Portal</a>
+    <a class="back-btn" href="index.html?v=20261204">◀ Volver al Portal Kiro</a>
   </header>
 
   <main class="layout">
     <section class="mindmap-box" id="mindmapBox">
       <svg class="lines" id="linesSvg"></svg>
       <div class="core-hub">
-        <div class="ico">🧠</div>
-        <h2>Core de Gobernanza Amazon Kiro</h2>
-        <span id="coreCount">Protocolos · Kiro</span>
+        <div class="ico">🏢</div>
+        <h2>CORE KIRO &amp; GITLAB</h2>
+        <span>4 Ramas · Haz clic para abrir</span>
       </div>
     </section>
 
     <aside class="detail-panel">
-      <span class="detail-badge" id="dBadge">PROTOCOLO 3.1</span>
-      <h2 class="detail-title" id="dTitle"></h2>
+      <span class="detail-badge" id="dBadge">RAMA 1</span>
+      <h2 class="detail-title" id="dTitle">Control Cognitivo y Hooks</h2>
       <div class="detail-block">
-        <h3>🎯 Qué problema resuelve</h3>
-        <p id="dProblem"></p>
+        <h3>🎯 Qué resuelve esta familia</h3>
+        <p id="dDesc"></p>
       </div>
       <div class="detail-block">
-        <h3>⚡ Cómo funciona en Kiro</h3>
-        <p id="dHow"></p>
+        <h3>📋 Protocolos incluidos (Submapa Nivel 2)</h3>
+        <ul id="dList"></ul>
       </div>
-      <div class="detail-block" style="border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.06);">
-        <h3 style="color: var(--green);">✅ Dónde está activado</h3>
-        <p id="dWhere"></p>
-      </div>
+      <a class="open-btn" id="dLink" href="MAPA_KIRO_RAMA.html?rama=1">Abrir Submapa de esta Rama ↗</a>
     </aside>
   </main>
 
   <script>
-    const PROTOCOLS = [
+    const BRANCHES = [
       {
-        id: "3.1",
-        short: "Cero-Submits y Silencio",
-        title: "3.1 Trabajo en Silencio y Cero-Submits",
+        id: "1",
+        tag: "RAMA 1 · 4 PROTOCOLOS",
+        title: "🛡️ Control Cognitivo, Sandbox y Hooks",
         color: "#38bdf8",
-        problem: "Evita interrupciones constantes y ventanas de aprobación manual en tareas de consultoría.",
-        how: "Aplica ejecución directa sobre los archivos del proyecto con respuestas concisas y bloque de consola al cierre.",
-        where: "AGENTS.md + .vscode/settings.json (Kit 02)."
+        pos: [24, 24],
+        desc: "Blinda confidencialidad y rigor analítico en el PC corporativo sin permisos de TI, con bloqueos automáticos si falla una regla.",
+        items: [
+          "1.1 Cero Submits, Sandbox y Mente Silenciosa",
+          "1.2 Elephant-Goldfish (Auditoría Virgen)",
+          "1.3 Hooks Deterministas (exit 2) + Agent Evals",
+          "1.4 Anti-Dependency Rabbit Hole y Cero Invenciones"
+        ]
       },
       {
-        id: "3.2",
-        short: "Aislamiento de TI",
-        title: "3.2 Aislamiento Total de Sistemas de TI",
-        color: "#34d399",
-        problem: "Elimina la dependencia de tickets de sistemas o permisos de administrador en el portátil corporativo.",
-        how: "Toda la gobernanza vive en .kiro/ dentro de tu carpeta local y permissions.yaml fuera del repositorio.",
-        where: ".kiro/ + ~/.kiro/workspace-roots/<hash>/permissions.yaml."
-      },
-      {
-        id: "3.3",
-        short: "Sandbox y Rollback 5s",
-        title: "3.3 Sandbox Nativo y Marcha Atrás en 5 s",
-        color: "#fbbf24",
-        problem: "Protege el equipo corporativo frente a accesos no deseados y permite revertir cambios al instante.",
-        how: "Activa bubblewrap + mcpSandboxing e incluye un script de desactivación limpia en 1 clic.",
-        where: ".kiro/settings/sandbox.json + desactivar_gobernanza.bat."
-      },
-      {
-        id: "3.4",
-        short: "Gap Determinista",
-        title: "3.4 Gap Funcional Determinista (0 Deriva)",
-        color: "#c084fc",
-        problem: "Impide que la IA invente porcentajes distintos o agrupe requisitos al comparar análisis funcionales.",
-        how: "Descompone en requisitos atómicos (REQ-001...) con evidencia literal y fórmula matemática en Excel/CSV.",
-        where: "plantilla_matriz_gap_funcional.csv + Guía 01."
-      },
-      {
-        id: "3.5",
-        short: "Elephant-Goldfish + Chat",
-        title: "3.5 Elephant-Goldfish y Chat Nuevo en IDE",
-        color: "#f472b6",
-        problem: "Neutraliza la ceguera de contexto en sesiones largas de análisis documental.",
-        how: "Audita entregables con mente virgen y rota a un chat nuevo al saturarse el contexto sin perder reglas.",
-        where: "AGENTS.md + flujo diario por carpeta raíz en Kiro IDE."
-      },
-      {
-        id: "3.6",
-        short: "Steering, Poda y Video-to-Skill",
-        title: "3.6 Steering Modulares, Poda (Nivel 6) y Video/Fuente-to-Skill",
-        color: "#38bdf8",
-        problem: "Evita repetir prompts largos, acumulación de reglas redundantes (tope 32) y que metodologías valiosas queden en resúmenes pasivos.",
-        how: "Carga instrucciones por contexto (always | fileMatch | auto | manual), poda periódicamente las que sobran y materializa metodologías aprobadas en .kiro/steering/<nombre>.md.",
-        where: ".kiro/steering/ (analista-gap.md, roast-room.md, etc.)."
-      },
-      {
-        id: "3.7",
-        short: "Specs EARS y Blueprint",
-        title: "3.7 Specs EARS y Patrón Scout ➔ Maker ➔ Checker",
+        id: "2",
+        tag: "RAMA 2 · 3 PROTOCOLOS",
+        title: "📐 Specs EARS, Modelos y Flujo IDE",
         color: "#2dd4bf",
-        problem: "Elimina la ambigüedad en requisitos técnicos y funcionales antes de modificar código o informes.",
-        how: "Estructura en requirements.md (sintaxis EARS) ➔ design.md ➔ tasks.md con contrato previo.",
-        where: ".kiro/specs/gap-funcional/."
+        pos: [76, 24],
+        desc: "Elimina ambigüedad antes de editar informes o matrices Excel, optimiza créditos (Mode Auto) y agiliza el uso diario del IDE.",
+        items: [
+          "2.1 Specs EARS + Blueprint (Scout ➔ Maker ➔ Checker)",
+          "2.2 Flujo Diario IDE (Carpeta Raíz + Chat Nuevo + Mode Auto)",
+          "2.3 Trazabilidad de Entregables ([VERSIÓN XX])"
+        ]
       },
       {
-        id: "3.8",
-        short: "Hooks + Agent Evals",
-        title: "3.8 Hooks Deterministas (exit 2) y Agent Evals Ligeros",
-        color: "#34d399",
-        problem: "Evita que un agente dé por válido un informe o código que incumple criterios mínimos o enlaces rotos.",
-        how: "Ejecuta validaciones automáticas post-edición (Agent Evals ligeros: sintaxis, enlaces, coherencia) y bloquea con exit 2 si falla la regla.",
-        where: ".kiro/hooks/ + Checker."
-      },
-      {
-        id: "3.9",
-        short: "Solo Borradores + HTML",
-        title: "3.9 Solo Borradores y Dashboards HTML",
-        color: "#fbbf24",
-        problem: "Evita envíos accidentales a clientes y memorias de 80 páginas que nadie lee.",
-        how: "Genera cuadros de mando HTML ejecutivos interactivos en local sin enviar correos sin revisión humana.",
-        where: "AGENTS.md + entregables HTML autónomos."
-      },
-      {
-        id: "3.10",
-        short: "GitLab Pages + 4 Frenos",
-        title: "3.10 GitLab CI/CD, 4 Frenos y GitLab Pages",
+        id: "3",
+        tag: "RAMA 3 · 5 PROTOCOLOS",
+        title: "🧩 Steering, Skills y Gobernanza",
         color: "#c084fc",
-        problem: "Garantiza trazabilidad privada corporativa y publicación web sin servidores extra.",
-        how: "Aplica los 4 Frenos de Git (revisión, tests, seguridad, canary) y publica dashboards en intranet vía .gitlab-ci.yml.",
-        where: ".gitlab-ci.yml + repositorio privado GitLab."
+        pos: [76, 76],
+        desc: "Evita el Context Window Tax (tope 32 archivos), mantiene vivo el catálogo de habilidades y somete decisiones a crítica experta.",
+        items: [
+          "3.1 Steering (.kiro/steering/) y Poda (Nivel 6)",
+          "3.2 Conversión Video/Fuente-to-Skill",
+          "3.3 Verifica (Auditoría Factual con Fuentes Primarias)",
+          "3.4 Relevo (Traspaso Autónomo sin Sesgo)",
+          "3.5 Roast Room (Modo A Expertos + Modo B 5 Arquetipos)"
+        ]
       },
       {
-        id: "3.11",
-        short: "Roast Room (Consejo)",
-        title: "3.11 Consejo Crítico Multi-Experto: Roast Room",
-        color: "#f43f5e",
-        problem: "Evita la complacencia de la IA ante decisiones estratégicas, de arquitectura o inversión.",
-        how: "Debate en 3 rondas con % OK: Modo A (7 perfiles reales: Buffett, Bezos, Hormozi...) para estrategia/inversión, y Modo B (5 arquetipos universales + Presidente) para decisiones generales.",
-        where: ".kiro/steering/roast-room.md (inclusion: auto)."
+        id: "4",
+        tag: "RAMA 4 · 3 PROTOCOLOS",
+        title: "🚀 Entregables, Core Vivo y GitLab",
+        color: "#34d399",
+        pos: [24, 76],
+        desc: "Publica dashboards ejecutivos seguros en GitLab Pages, frena errores de Git y mantiene actualizado el kit sin tocar datos locales.",
+        items: [
+          "4.1 Solo Borradores y Dashboards HTML Ejecutivos",
+          "4.2 GitLab CI/CD, 4 Frenos y Rollback 5 Seg",
+          "4.3 Core Vivo en 3 Capas (actualizar_core_kiro.py)"
+        ]
       }
     ];
 
@@ -348,63 +286,58 @@
     const svg = document.getElementById('linesSvg');
     let activeIdx = 0;
 
-    document.getElementById('coreCount').textContent = `${PROTOCOLS.length} Protocolos · Kiro`;
-
-    function getPos(i, total) {
-      const angle = (-Math.PI / 2) + (2 * Math.PI * i) / total;
-      const rx = 39;
-      const ry = 40;
-      return [50 + rx * Math.cos(angle), 50 + ry * Math.sin(angle)];
-    }
-
-    function renderNodes() {
-      PROTOCOLS.forEach((p, i) => {
-        const [x, y] = getPos(i, PROTOCOLS.length);
-        const btn = document.createElement('button');
-        btn.className = 'node-btn';
-        btn.style.left = x + '%';
-        btn.style.top = y + '%';
-        btn.style.setProperty('--node-color', p.color);
-        btn.innerHTML = `<span class="node-id">PROTOCOLO ${p.id}</span><span class="node-name">${p.short}</span>`;
-        btn.onclick = () => selectProtocol(i);
-        box.appendChild(btn);
+    function render() {
+      BRANCHES.forEach((b, i) => {
+        const el = document.createElement('button');
+        el.className = 'branch-card';
+        el.style.left = b.pos[0] + '%';
+        el.style.top = b.pos[1] + '%';
+        el.style.setProperty('--node-color', b.color);
+        el.innerHTML = `
+          <span class="branch-tag">${b.tag}</span>
+          <span class="branch-title">${b.title}</span>
+          <span class="branch-sub">${b.desc.slice(0, 78)}...</span>
+          <span class="branch-go">Clic para previsualizar · Doble clic abre ↗</span>
+        `;
+        el.onclick = () => selectBranch(i);
+        el.ondblclick = () => { window.location.href = `MAPA_KIRO_RAMA.html?rama=${b.id}&v=20261204`; };
+        box.appendChild(el);
       });
-      drawLines();
-      selectProtocol(0);
+      selectBranch(0);
     }
 
     function drawLines() {
       svg.innerHTML = '';
-      PROTOCOLS.forEach((_, i) => {
-        const [x, y] = getPos(i, PROTOCOLS.length);
+      BRANCHES.forEach((b, i) => {
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('x1', '50%');
         line.setAttribute('y1', '50%');
-        line.setAttribute('x2', x + '%');
-        line.setAttribute('y2', y + '%');
-        line.setAttribute('stroke', i === activeIdx ? PROTOCOLS[i].color : 'rgba(148,163,184,0.22)');
-        line.setAttribute('stroke-width', i === activeIdx ? '2.5' : '1.2');
-        if (i === activeIdx) line.setAttribute('stroke-dasharray', '5 4');
+        line.setAttribute('x2', b.pos[0] + '%');
+        line.setAttribute('y2', b.pos[1] + '%');
+        line.setAttribute('stroke', i === activeIdx ? b.color : 'rgba(148,163,184,0.25)');
+        line.setAttribute('stroke-width', i === activeIdx ? '3' : '1.5');
+        if (i === activeIdx) line.setAttribute('stroke-dasharray', '6 4');
         svg.appendChild(line);
       });
     }
 
-    function selectProtocol(idx) {
+    function selectBranch(idx) {
       activeIdx = idx;
-      const p = PROTOCOLS[idx];
-      document.getElementById('dBadge').textContent = `PROTOCOLO ${p.id}`;
-      document.getElementById('dBadge').style.color = p.color;
-      document.getElementById('dBadge').style.borderColor = p.color;
-      document.getElementById('dTitle').textContent = p.title;
-      document.getElementById('dProblem').textContent = p.problem;
-      document.getElementById('dHow').textContent = p.how;
-      document.getElementById('dWhere').textContent = p.where;
-
-      document.querySelectorAll('.node-btn').forEach((el, i) => el.classList.toggle('active', i === idx));
+      const b = BRANCHES[idx];
+      document.getElementById('dBadge').textContent = b.tag;
+      document.getElementById('dBadge').style.color = b.color;
+      document.getElementById('dBadge').style.borderColor = b.color;
+      document.getElementById('dTitle').textContent = b.title;
+      document.getElementById('dDesc').textContent = b.desc;
+      document.getElementById('dList').innerHTML = b.items.map(x => `<li>${x}</li>`).join('');
+      const link = document.getElementById('dLink');
+      link.href = `MAPA_KIRO_RAMA.html?rama=${b.id}&v=20261204`;
+      link.style.background = b.color;
+      document.querySelectorAll('.branch-card').forEach((c, i) => c.classList.toggle('active', i === idx));
       drawLines();
     }
 
-    renderNodes();
+    render();
   </script>
 </body>
 </html>
