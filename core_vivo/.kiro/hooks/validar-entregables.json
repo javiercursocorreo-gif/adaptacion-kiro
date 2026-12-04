@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Recordatorio de Gobernanza al Guardar Informes",
+      "trigger": "PostFileSave",
+      "enabled": true,
+      "timeout": 30,
+      "matcher": "^informes/.*\\.(md|html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Verifica que este entregable en informes/ no contiene datos inventados, mantiene formato ejecutivo y está listo como borrador para revisión humana."
+      }
+    }
+  ]
+}
