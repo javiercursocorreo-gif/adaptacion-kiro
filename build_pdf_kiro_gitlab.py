@@ -674,8 +674,8 @@ def generar_html():
     </ul>
     <p>Este archivo HTML se puede enviar por correo o abrir directamente en una reunión con un proyector o tablet, causando un impacto profesional extraordinario. Antes de dar por cerrado un dashboard HTML o informe, Amazon Kiro ejecuta una <strong>auto-auditoría previa</strong> (verificando enlaces, estructura y coherencia de datos) para evitar fallos en vivo.</p>
 
-    <h2 id="f3-7">3.7 Publicación Automática en GitLab Pages e Intranet Corporativa sin Servidores</h2>
-    <p>Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<strong>GitLab Pages</strong>). Esto permite que tus directores o tu equipo puedan consultar el estado del proyecto en tiempo real desde cualquier dispositivo simplemente abriendo un enlace web seguro, sin necesidad de configurar servidores ni pagar licencias extra.</p>
+    <h2 id="f3-7">3.7 Publicación Automática en GitLab Pages, Kiro Reviewer y Escritura Segura</h2>
+    <p>Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<strong>GitLab Pages</strong>). Antes de abrir un <em>Merge Request</em>, <strong>Kiro Reviewer</strong> (disponible desde <code>Kiro IDE 1.6.8</code> y CLI) permite ejecutar una revisión automática de toda la rama para detectar fallos de lógica, seguridad o incoherencias antes de subir. Además, la regla de <strong>Escritura Segura</strong> exige generar binarios (<code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>) en temporal/memoria, respetar bloqueos de visores en Windows y verificar tamaño <code>&gt; 0 bytes</code>.</p>
 
     <h2 id="f3-8">3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista</h2>
     <p><strong>Amazon Kiro</strong> sustituye los prompts largos por una arquitectura modular en <code>.kiro/</code> que evita el <em>impuesto de ventana de contexto</em> (límite estricto de 32 archivos / 100.000 caracteres en referencias estáticas <code>file://</code>):</p>
@@ -1265,8 +1265,8 @@ def compilar_pdf_reportlab():
     story.append(Paragraph("3.6 Dashboards Ejecutivos Interactivos en HTML (Generative UI para Clientes y Directores)", h1_style))
     story.append(Paragraph("En lugar de presentar memorias áridas de 80 páginas que nadie lee, la IA compila <b>Cuadros de Mando Interactivos (HTML)</b> en un único archivo con diseño corporativo elegante: filtros por departamento, matrices de riesgo clicables (rojo / amarillo / verde) y cronogramas visuales que causan un impacto profesional extraordinario en comités de dirección, realizando siempre una <b>auto-auditoría previa</b> de enlaces y coherencia antes de entregar.", body_style))
 
-    story.append(Paragraph("3.7 Publicación Automática en GitLab Pages e Intranet Corporativa sin Servidores", h1_style))
-    story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo para tus directivos y equipo sin necesidad de configurar servidores web manuales ni pagar licencias extra.", body_style))
+    story.append(Paragraph("3.7 Publicación Automática en GitLab Pages, Kiro Reviewer y Escritura Segura", h1_style))
+    story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo sin configurar servidores. Antes de abrir un <i>Merge Request</i>, <b>Kiro Reviewer</b> (<code>Kiro IDE 1.6.8+</code> / CLI) ejecuta una revisión automática de la rama actual para detectar errores o incoherencias; además, la regla de <b>Escritura Segura</b> obliga a generar binarios (<code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>) en temporal/memoria, respetar visores abiertos en Windows y comprobar tamaño <code>&gt; 0 bytes</code>.", body_style))
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
     story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Cuando un vídeo o guía enseñe una metodología completa reutilizable, tras aprobarse se materializa en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code> (<b>Video/Fuente-to-Skill</b>), aplicando <b>Poda periódica (Nivel 6)</b> para retirar reglas redundantes dentro del límite de 32 archivos. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>exit 2</code>, actuando como <b>Agent Evals ligeros</b> post-edición), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo de gobernanza propio <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, con <b>Modo A</b> de perfiles reales de negocio y <b>Modo B</b> de 5 arquetipos universales + Presidente en 3 rondas con veredicto puntuado). Además, el sistema <b>Core Vivo en 3 Capas</b> (<code>actualizar_core_kiro.py</code>) actualiza automáticamente <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages cada mañana (0 tokens), diciendo <i>«Actualiza mi Core»</i> o desde el portal, sin tocar datos locales. <b>Flujo diario en el IDE:</b> abre directamente la carpeta raíz (sin crear proyectos paralelos) y abre un <b>chat nuevo</b> cuando el hilo actual se llene de contexto para mantener máxima velocidad apoyándote en <code>AGENTS.md</code> y <code>.kiro/steering/</code>.", body_style))
@@ -1426,9 +1426,9 @@ def empaquetar_plantilla_zip():
 - Anti-Deluge: Prioriza tablas ejecutivas, CSV (`;` para Excel) y cuadros de mando HTML únicos.
 - Anti-Deception: Cero datos inventados. Toda cifra o porcentaje debe provenir de las fuentes aportadas.
 
-## 4. REGLA «SOLO BORRADORES» Y LOS 4 FRENOS DE GIT
+## 4. REGLA «SOLO BORRADORES», KIRO REVIEWER Y LOS 4 FRENOS DE GIT
 - Prepara siempre borradores locales en `informes/` antes de publicar en GitLab Pages o enviar a clientes.
-- En entregables críticos: revisión humana antes de merge, validación de fórmulas/enlaces y despliegue controlado.
+- Antes de abrir un *Merge Request* o hacer push de una rama crítica, pasa **Kiro Reviewer** (`Kiro IDE 1.6.8+` / CLI) como primer filtro automático junto a los 4 Frenos de Git.
 
 ## 5. ACTUALIZACIÓN VIVA DEL CORE (CAPA 2 BAJO DEMANDA)
 - Cuando el usuario diga *"Actualiza mi Core"* o *"Comprueba actualizaciones del Core"*, ejecuta `python3 actualizar_core_kiro.py` y resume qué ficheros de gobernanza se han actualizado (sin tocar `fuentes_datos/` ni `informes/`).
@@ -1608,7 +1608,7 @@ pause
         f.write(bat_content)
 
     # 11. Sistema Core Vivo en 3 Capas (VERSION_CORE_KIRO.txt + actualizar_core_kiro.py + programadores diarios)
-    version_core_txt = "1.6|05/12/2026|Escritura Segura de Archivos (Windows/Mac y Nube) + Core Vivo 3 Capas\n"
+    version_core_txt = "1.7|05/12/2026|Kiro Reviewer (IDE 1.6.8+) + Escritura Segura + Fuentes Primarias\n"
     with open(os.path.join(temp_dir, "VERSION_CORE_KIRO.txt"), "w", encoding="utf-8") as f:
         f.write(version_core_txt)
 

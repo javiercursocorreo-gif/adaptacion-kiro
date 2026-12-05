@@ -1,1 +1,1 @@
-1.6|05/12/2026|Escritura Segura de Archivos (Windows/Mac y Nube) + Core Vivo 3 Capas
+1.7|05/12/2026|Kiro Reviewer (IDE 1.6.8+) + Escritura Segura + Fuentes Primarias

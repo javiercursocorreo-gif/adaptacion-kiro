@@ -612,8 +612,8 @@
     </ul>
     <p>Este archivo HTML se puede enviar por correo o abrir directamente en una reunión con un proyector o tablet, causando un impacto profesional extraordinario. Antes de dar por cerrado un dashboard HTML o informe, Amazon Kiro ejecuta una <strong>auto-auditoría previa</strong> (verificando enlaces, estructura y coherencia de datos) para evitar fallos en vivo.</p>
 
-    <h2 id="f3-7">3.7 Publicación Automática en GitLab Pages e Intranet Corporativa sin Servidores</h2>
-    <p>Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<strong>GitLab Pages</strong>). Esto permite que tus directores o tu equipo puedan consultar el estado del proyecto en tiempo real desde cualquier dispositivo simplemente abriendo un enlace web seguro, sin necesidad de configurar servidores ni pagar licencias extra.</p>
+    <h2 id="f3-7">3.7 Publicación Automática en GitLab Pages, Kiro Reviewer y Escritura Segura</h2>
+    <p>Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<strong>GitLab Pages</strong>). Antes de abrir un <em>Merge Request</em>, <strong>Kiro Reviewer</strong> (disponible desde <code>Kiro IDE 1.6.8</code> y CLI) permite ejecutar una revisión automática de toda la rama para detectar fallos de lógica, seguridad o incoherencias antes de subir. Además, la regla de <strong>Escritura Segura</strong> exige generar binarios (<code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>) en temporal/memoria, respetar bloqueos de visores en Windows y verificar tamaño <code>&gt; 0 bytes</code>.</p>
 
     <h2 id="f3-8">3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista</h2>
     <p><strong>Amazon Kiro</strong> sustituye los prompts largos por una arquitectura modular en <code>.kiro/</code> que evita el <em>impuesto de ventana de contexto</em> (límite estricto de 32 archivos / 100.000 caracteres en referencias estáticas <code>file://</code>):</p>
