@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa Mental Maestro • Protocolos Amazon Kiro & GitLab</title>
+  <title>Mapa Mental en Árbol • Protocolos Amazon Kiro &amp; GitLab</title>
   <style>
     :root {
       --bg: #070b14;
@@ -26,23 +26,56 @@
       flex-direction: column;
     }
     header {
-      padding: 20px 24px 16px;
+      padding: 18px 24px 16px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid rgba(148,163,184,0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .voice-btn.on {
+      border-color: var(--green);
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.22);
+    }
+    .voice-btn.speaking {
+      animation: pulseSpeak 1.2s infinite ease-in-out;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 0 14px rgba(52, 211, 153, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(52, 211, 153, 0.55); }
     }
     .back-btn {
       background: rgba(255,255,255,0.07);
       border: 1px solid rgba(255,255,255,0.16);
       color: #fff;
       text-decoration: none;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 700;
@@ -55,13 +88,13 @@
       border: 1px solid rgba(56,189,248,0.4);
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       background: linear-gradient(135deg, #fff 25%, #38bdf8 65%, #34d399 100%);
       -webkit-background-clip: text;
@@ -69,74 +102,207 @@
     }
     .layout {
       flex: 1;
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px;
+      padding: 20px 24px 28px;
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 1.32fr 0.92fr;
       gap: 22px;
       align-items: start;
     }
     @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
-    .mindmap-box {
+
+    .tree-box {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.09);
       border-radius: 22px;
-      padding: 24px;
-      position: relative;
-      min-height: 580px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .core-hub {
-      position: relative;
-      z-index: 3;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f172a 85%);
-      border: 2.5px solid var(--blue);
-      box-shadow: 0 0 38px rgba(56,189,248,0.35);
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
+      gap: 14px;
     }
-    .core-hub .ico { font-size: 2.2rem; margin-bottom: 6px; }
-    .core-hub h2 { font-size: 1.05rem; font-weight: 800; color: #fff; line-height: 1.25; }
-    .core-hub span { font-size: 0.78rem; color: var(--blue); font-weight: 700; margin-top: 6px; }
-
-    .branch-card {
-      position: absolute;
-      z-index: 4;
-      transform: translate(-50%, -50%);
-      background: rgba(15, 23, 42, 0.96);
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      color: #f1f5f9;
-      border-radius: 18px;
-      padding: 16px 18px;
-      width: 245px;
+    .tree-hint {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .core-node {
+      width: 100%;
       text-align: left;
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.28), rgba(15, 23, 42, 0.96));
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: #fff;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       transition: all 0.2s ease;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
     }
-    .branch-card:hover, .branch-card.active {
+    .core-node:hover, .core-node.selected {
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.38);
+      transform: translateY(-1px);
+    }
+    .core-node-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .core-ico { font-size: 2rem; line-height: 1; }
+    .core-node h2 { font-size: 1.08rem; font-weight: 800; color: #fff; }
+    .core-node p { font-size: 0.84rem; color: #bae6fd; margin-top: 3px; }
+    .core-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--blue);
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .branches-tree {
+      margin-left: 20px;
+      padding-left: 20px;
+      border-left: 2px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .branch-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .branch-group::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 26px;
+      width: 18px;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .branch-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.8px solid rgba(148, 163, 184, 0.26);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+    .branch-btn:hover, .branch-btn.open, .branch-btn.selected {
       border-color: var(--node-color, var(--blue));
-      background: rgba(30, 41, 59, 0.98);
-      transform: translate(-50%, -50%) scale(1.04);
-      box-shadow: 0 0 28px rgba(56,189,248,0.3);
+      background: rgba(30, 41, 59, 0.96);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
     }
-    .branch-tag { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 800; color: var(--node-color, var(--blue)); margin-bottom: 5px; }
-    .branch-title { display: block; font-size: 1rem; font-weight: 800; line-height: 1.28; margin-bottom: 6px; }
-    .branch-sub { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
-    .branch-go { display: inline-block; margin-top: 10px; font-size: 0.78rem; font-weight: 800; color: var(--node-color, var(--blue)); }
+    .branch-tag {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--node-color, var(--blue));
+      margin-bottom: 3px;
+    }
+    .branch-title { display: block; font-size: 1rem; font-weight: 800; color: #fff; }
+    .branch-chevron {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--node-color, var(--blue));
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .leaves-tree {
+      display: none;
+      margin-left: 22px;
+      padding-left: 18px;
+      border-left: 2px dashed rgba(148, 163, 184, 0.3);
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      padding-bottom: 4px;
+    }
+    .branch-group.is-open .leaves-tree {
+      display: flex;
+    }
+    .leaf-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #e2e8f0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+    .leaf-btn::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      width: 16px;
+      height: 1.5px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .leaf-btn:hover, .leaf-btn.selected {
+      border-color: var(--leaf-color, var(--blue));
+      background: rgba(30, 41, 59, 0.98);
+      transform: translateX(3px);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.18);
+    }
+    .leaf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .leaf-id {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--leaf-color, var(--blue));
+    }
+    .leaf-src {
+      font-family: ui-monospace, monospace;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .leaf-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
 
     .detail-panel {
       background: var(--card);
@@ -160,83 +326,124 @@
       background: rgba(56,189,248,0.15);
       border: 1px solid rgba(56,189,248,0.4);
     }
-    .detail-title { font-size: 1.35rem; font-weight: 800; color: #fff; line-height: 1.3; }
-    .detail-block { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; }
-    .detail-block h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--cyan); margin-bottom: 8px; }
-    .detail-block p, .detail-block li { font-size: 0.92rem; color: #e2e8f0; line-height: 1.5; }
-    .detail-block ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
-    .open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #38bdf8;
-      color: #082f49;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 12px 18px;
-      border-radius: 12px;
-      transition: filter 0.15s;
+    .detail-title { font-size: 1.32rem; font-weight: 800; color: #fff; line-height: 1.3; }
+    .detail-block {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px 16px;
     }
-    .open-btn:hover { filter: brightness(1.1); }
-
-    @media (max-width: 780px) {
-      .mindmap-box { min-height: auto; flex-direction: column; gap: 14px; }
-      svg.lines { display: none; }
-      .branch-card { position: static; transform: none; width: 100%; }
-      .branch-card:hover, .branch-card.active { transform: none; }
+    .detail-block h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      margin-bottom: 7px;
     }
+    .detail-block p, .detail-block li {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .detail-block ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quick-item-btn {
+      background: none;
+      border: none;
+      color: #bae6fd;
+      text-align: left;
+      font-size: 0.92rem;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: underline;
+      text-decoration-color: rgba(56,189,248,0.4);
+      font-family: inherit;
+    }
+    .quick-item-btn:hover { color: #fff; }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <span class="pill">NIVEL 1 · MAPA MAESTRO POR AGRUPACIONES (AMAZON KIRO &amp; GITLAB)</span>
+      <span class="pill">ÁRBOL INTERACTIVO ÚNICO · AMAZON KIRO &amp; GITLAB</span>
       <h1>Mapa Mental: Protocolos Corporativos Kiro</h1>
     </div>
-    <a class="back-btn" href="index.html?v=20261204">◀ Volver al Portal Kiro</a>
+    <div class="header-actions">
+      <button class="voice-btn on" id="voiceToggle" type="button" aria-pressed="true">🔊 Locución: ON</button>
+      <a class="back-btn" href="index.html?v=20261205">◀ Volver al Portal Kiro</a>
+    </div>
   </header>
 
   <main class="layout">
-    <section class="mindmap-box" id="mindmapBox">
-      <svg class="lines" id="linesSvg"></svg>
-      <div class="core-hub">
-        <div class="ico">🏢</div>
-        <h2>CORE KIRO &amp; GITLAB</h2>
-        <span>4 Ramas · Haz clic para abrir</span>
+    <section class="tree-box" aria-label="Árbol del Core Corporativo Kiro">
+      <div class="tree-hint">
+        <span>🌳 Pincha una rama para desplegar sus protocolos (la anterior se cierra sola)</span>
+        <span>📁 Con origen de fuentes</span>
       </div>
+
+      <button class="core-node selected" id="coreNodeBtn" type="button">
+        <div class="core-node-left">
+          <span class="core-ico">🏢</span>
+          <div>
+            <h2>CORE KIRO &amp; GITLAB</h2>
+            <p>Raíz corporativa · 4 ramas principales y 15 protocolos activos</p>
+          </div>
+        </div>
+        <span class="core-badge">RAÍZ CORE</span>
+      </button>
+
+      <div class="branches-tree" id="branchesTree"></div>
     </section>
 
-    <aside class="detail-panel">
-      <span class="detail-badge" id="dBadge">RAMA 1</span>
-      <h2 class="detail-title" id="dTitle">Control Cognitivo y Hooks</h2>
+    <aside class="detail-panel" aria-live="polite">
+      <span class="detail-badge" id="dBadge">CORE KIRO</span>
+      <h2 class="detail-title" id="dTitle"></h2>
       <div class="detail-block">
-        <h3>🎯 Qué resuelve esta familia</h3>
-        <p id="dDesc"></p>
+        <h3 id="dLabel1"></h3>
+        <p id="dText1"></p>
       </div>
       <div class="detail-block">
-        <h3>📋 Protocolos incluidos (Submapa Nivel 2)</h3>
-        <ul id="dList"></ul>
+        <h3 id="dLabel2"></h3>
+        <div id="dBody2"></div>
       </div>
-      <a class="open-btn" id="dLink" href="MAPA_KIRO_RAMA.html?rama=1">Abrir Submapa de esta Rama ↗</a>
+      <div class="detail-block">
+        <h3 id="dLabel3"></h3>
+        <p id="dText3"></p>
+      </div>
     </aside>
   </main>
 
   <script>
+    const CORE = {
+      badge: "RAÍZ · CORE KIRO & GITLAB",
+      title: "🏢 Core Corporativo Amazon Kiro & GitLab",
+      color: "#38bdf8",
+      label1: "🎯 Qué es este Core",
+      text1: "Es la arquitectura de gobernanza corporativa para trabajar con Amazon Kiro en el portátil de empresa sin permisos de TI: blinda la confidencialidad con sandbox, exige especificaciones EARS antes de editar, evita alucinaciones con Quote-First y publica dashboards seguros en GitLab Pages.",
+      label2: "🌳 Las 4 Ramas del Árbol (haz clic para abrir)",
+      label3: "📁 Orígenes de las Fuentes Maestras",
+      text3: "AGENTS.md (reglas de raíz), .kiro/settings/sandbox.json, .kiro/hooks/, .kiro/specs/, .kiro/steering/, .gitlab-ci.yml y actualizar_core_kiro.py.",
+      speech: "Core Corporativo Amazon Kiro y GitLab. Es la raíz central de gobernanza en empresa. Reúne cuatro ramas: Control Cognitivo, Sandbox y Hooks; Specs EARS, Modelos y Flujo IDE; Steering, Skills y Gobernanza; y Entregables, Core Vivo y GitLab. Sus fuentes maestras viven en AGENTS punto md y en la carpeta punto kiro."
+    };
+
     const BRANCHES = [
       {
         id: "1",
         tag: "RAMA 1 · 4 PROTOCOLOS",
         title: "🛡️ Control Cognitivo, Sandbox y Hooks",
         color: "#38bdf8",
-        pos: [24, 24],
         desc: "Blinda confidencialidad y rigor analítico en el PC corporativo sin permisos de TI, con bloqueos automáticos si falla una regla.",
-        items: [
-          "1.1 Cero Submits, Sandbox y Mente Silenciosa",
-          "1.2 Elephant-Goldfish (Auditoría Virgen)",
-          "1.3 Hooks Deterministas (exit 2) + Agent Evals",
-          "1.4 Anti-Dependency Rabbit Hole y Cero Invenciones"
+        sources: "AGENTS.md + .kiro/settings/sandbox.json + .kiro/hooks/validar-entregables.json + .kiro/steering/analista-gap.md",
+        speech: "Rama uno: Control Cognitivo, Sandbox y Hooks. Blinda la confidencialidad y el rigor analítico en el PC corporativo sin permisos de TI, con bloqueos automáticos si falla una regla. Sus fuentes están en AGENTS punto md y la carpeta punto kiro.",
+        protocols: [
+          { id: "1.1", short: "Cero Submits + Sandbox", title: "1.1 Cero Submits, Sandbox y Mente Silenciosa", color: "#38bdf8", problem: "Evita ventanas de aprobación y salidas fuera de proyecto en el PC de la empresa.", how: "Ejecución limpia con .kiro/settings/sandbox.json y permissions.yaml sin permisos de TI.", where: "AGENTS.md + .kiro/settings/sandbox.json" },
+          { id: "1.2", short: "Elephant-Goldfish", title: "1.2 Protocolo Cognitivo Elephant-Goldfish", color: "#818cf8", problem: "Neutraliza la ceguera de contexto en sesiones largas de consultoría.", how: "El consultor conserva la visión global y abre chats/subsesiones limpias para auditar informes largos.", where: "AGENTS.md + Guía Kiro (3.3)" },
+          { id: "1.3", short: "Hooks exit 2 + Agent Evals", title: "1.3 Hooks Deterministas (exit 2) y Agent Evals Ligeros", color: "#34d399", problem: "Evita dar por válido un informe o matriz con enlaces rotos o cifras sin fuente.", how: "Hooks PreToolUse/PostFileSave validan tras editar y bloquean con exit 2 si falla una regla.", where: ".kiro/hooks/validar-entregables.json" },
+          { id: "1.4", short: "Cero Invenciones + Legacy", title: "1.4 Quote-First y Anti-Dependency Rabbit Hole", color: "#fbbf24", problem: "Impide inventar cifras y romper repositorios antiguos al analizar código heredado.", how: "Candado Quote-First en matrices CSV y análisis estático sin instalar dependencias en código heredado.", where: ".kiro/steering/analista-gap.md + AGENTS.md" }
         ]
       },
       {
@@ -244,12 +451,13 @@
         tag: "RAMA 2 · 3 PROTOCOLOS",
         title: "📐 Specs EARS, Modelos y Flujo IDE",
         color: "#2dd4bf",
-        pos: [76, 24],
         desc: "Elimina ambigüedad antes de editar informes o matrices Excel, optimiza créditos (Mode Auto) y agiliza el uso diario del IDE.",
-        items: [
-          "2.1 Specs EARS + Blueprint (Scout ➔ Maker ➔ Checker)",
-          "2.2 Flujo Diario IDE (Carpeta Raíz + Chat Nuevo + Mode Auto)",
-          "2.3 Trazabilidad de Entregables ([VERSIÓN XX])"
+        sources: ".kiro/specs/gap-funcional/ + Guía Kiro (3.4, 3.8) + AGENTS.md + desactivar_gobernanza.bat",
+        speech: "Rama dos: Specs EARS, Modelos y Flujo IDE. Elimina la ambigüedad antes de editar informes o matrices, optimiza créditos con Mode Auto y agiliza el uso diario del IDE.",
+        protocols: [
+          { id: "2.1", short: "Specs EARS + Blueprint", title: "2.1 Specs EARS y Patrón Scout ➔ Maker ➔ Checker", color: "#2dd4bf", problem: "Elimina ambigüedad antes de modificar informes o matrices funcionales.", how: "Estructura en requirements.md (sintaxis EARS) ➔ design.md ➔ tasks.md con contrato previo.", where: ".kiro/specs/gap-funcional/" },
+          { id: "2.2", short: "IDE Diario + Mode Auto", title: "2.2 Carpeta Raíz, + New Chat y Mode Auto (−30 %)", color: "#38bdf8", problem: "Evita lentitud por chats saturados y consumo excesivo de créditos.", how: "Abre directamente la carpeta raíz, rota a + New Chat cuando se llene y usa Mode Auto.", where: "Guía Kiro (3.8) + AGENTS.md" },
+          { id: "2.3", short: "Trazabilidad [VERSIÓN XX]", title: "2.3 Trazabilidad de Entregables en GitLab", color: "#c084fc", problem: "Permite comparar qué cambió entre entregas al cliente.", how: "Cada hito queda registrado con identificador correlativo en GitLab y rollback en 5 segundos.", where: "Guía Kiro (3.4) + desactivar_gobernanza.bat" }
         ]
       },
       {
@@ -257,14 +465,15 @@
         tag: "RAMA 3 · 5 PROTOCOLOS",
         title: "🧩 Steering, Skills y Gobernanza",
         color: "#c084fc",
-        pos: [76, 76],
         desc: "Evita el Context Window Tax (tope 32 archivos), mantiene vivo el catálogo de habilidades y somete decisiones a crítica experta.",
-        items: [
-          "3.1 Steering (.kiro/steering/) y Poda (Nivel 6)",
-          "3.2 Conversión Video/Fuente-to-Skill",
-          "3.3 Verifica (Auditoría Factual con Fuentes Primarias)",
-          "3.4 Relevo (Traspaso Autónomo sin Sesgo)",
-          "3.5 Roast Room (Modo A Expertos + Modo B 5 Arquetipos)"
+        sources: ".kiro/steering/ (verifica.md, relevo.md, roast-room.md)",
+        speech: "Rama tres: Steering, Skills y Gobernanza. Evita el exceso de contexto respetando el tope de treinta y dos archivos, mantiene vivo el catálogo de habilidades y somete decisiones a crítica experta.",
+        protocols: [
+          { id: "3.1", short: "Steering + Poda Nivel 6", title: "3.1 Steering (.kiro/steering/) y Poda (Nivel 6)", color: "#38bdf8", problem: "Evita prompts largos y el Context Window Tax (límite 32 archivos).", how: "Carga por contexto (always | fileMatch | auto | manual) y poda periódicamente reglas redundantes.", where: ".kiro/steering/" },
+          { id: "3.2", short: "Video/Fuente-to-Skill", title: "3.2 Conversión Video/Fuente-to-Skill", color: "#c084fc", problem: "Evita que metodologías útiles de vídeos o guías queden en resúmenes pasivos.", how: "Materializa metodologías aprobadas directamente en nuevos ficheros .kiro/steering/<nombre>.md.", where: ".kiro/steering/" },
+          { id: "3.3", short: "Skill Verifica", title: "3.3 Verifica: Auditoría Factual con Fuentes Primarias", color: "#2dd4bf", problem: "Evita publicar datos, precios o compatibilidades desactualizadas.", how: "Contrasta afirmaciones contra fuentes oficiales y entrega solo los párrafos exactos a sustituir.", where: ".kiro/steering/verifica.md" },
+          { id: "3.4", short: "Skill Relevo", title: "3.4 Relevo: Traspaso Autónomo sin Sesgo", color: "#34d399", problem: "Evita perder contexto al cambiar de IA o abrir un chat limpio.", how: "Genera un paquete autónomo; en modo Comparación Independiente omite conclusiones actuales.", where: ".kiro/steering/relevo.md" },
+          { id: "3.5", short: "Roast Room (Modo A y B)", title: "3.5 Roast Room: Consejo Crítico en 3 Rondas", color: "#f43f5e", problem: "Evita la complacencia de la IA en propuestas comerciales o decisiones técnicas.", how: "Modo A: 7 perfiles reales de negocio. Modo B: 5 arquetipos universales + Presidente con % OK.", where: ".kiro/steering/roast-room.md" }
         ]
       },
       {
@@ -272,72 +481,236 @@
         tag: "RAMA 4 · 3 PROTOCOLOS",
         title: "🚀 Entregables, Core Vivo y GitLab",
         color: "#34d399",
-        pos: [24, 76],
         desc: "Publica dashboards ejecutivos seguros en GitLab Pages, frena errores de Git y mantiene actualizado el kit sin tocar datos locales.",
-        items: [
-          "4.1 Solo Borradores y Dashboards HTML Ejecutivos",
-          "4.2 GitLab CI/CD, 4 Frenos y Rollback 5 Seg",
-          "4.3 Core Vivo en 3 Capas (actualizar_core_kiro.py)"
+        sources: "AGENTS.md + informes/ + .gitlab-ci.yml + core_vivo/ + actualizar_core_kiro.py",
+        speech: "Rama cuatro: Entregables, Core Vivo y GitLab. Publica cuadros de mando ejecutivos seguros en GitLab Pages, frena errores de Git y mantiene actualizado el kit sin tocar los datos locales del consultor.",
+        protocols: [
+          { id: "4.1", short: "Solo Borradores + HTML", title: "4.1 Solo Borradores y Dashboards HTML Ejecutivos", color: "#fbbf24", problem: "Evita envíos accidentales a clientes y memorias de 80 páginas ilegibles.", how: "Genera cuadros de mando HTML únicos en informes/ sin enviar nada sin validación humana.", where: "AGENTS.md + informes/" },
+          { id: "4.2", short: "GitLab Pages + 4 Frenos", title: "4.2 GitLab CI/CD, 4 Frenos de Git y Pages", color: "#34d399", problem: "Evita fallos sutiles de código IA y servidores locales complejos.", how: "4 frenos (revisión, tests, seguridad, canary) + publicación privada automática con .gitlab-ci.yml.", where: ".gitlab-ci.yml + Guía Kiro (3.7)" },
+          { id: "4.3", short: "Core Vivo en 3 Capas", title: "4.3 Core Vivo en 3 Capas (actualizar_core_kiro.py)", color: "#38bdf8", problem: "Mantiene al día el kit del usuario sin pisar sus fuentes ni informes.", how: "Capa 1 diaria (09:00 / arranque, 0 tokens), Capa 2 en chat («Actualiza mi Core») y Capa 3 manual en portal.", where: "core_vivo/ + actualizar_core_kiro.py" }
         ]
       }
     ];
 
-    const box = document.getElementById('mindmapBox');
-    const svg = document.getElementById('linesSvg');
-    let activeIdx = 0;
+    let voiceEnabled = true;
+    let openBranchId = "1";
+    let selection = { type: "core" };
 
-    function render() {
-      BRANCHES.forEach((b, i) => {
-        const el = document.createElement('button');
-        el.className = 'branch-card';
-        el.style.left = b.pos[0] + '%';
-        el.style.top = b.pos[1] + '%';
-        el.style.setProperty('--node-color', b.color);
-        el.innerHTML = `
-          <span class="branch-tag">${b.tag}</span>
-          <span class="branch-title">${b.title}</span>
-          <span class="branch-sub">${b.desc.slice(0, 78)}...</span>
-          <span class="branch-go">Clic para previsualizar · Doble clic abre ↗</span>
+    const voiceToggle = document.getElementById("voiceToggle");
+    const coreNodeBtn = document.getElementById("coreNodeBtn");
+    const branchesTree = document.getElementById("branchesTree");
+
+    function pickSpanishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === "es-es" && /mónica|monica|jorge|paulina|google|luciana/i.test(v.name)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es-es")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) ||
+        null
+      );
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      voiceToggle.classList.remove("speaking");
+    }
+
+    function speakText(text) {
+      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = 1.0;
+      const voice = pickSpanishVoice();
+      if (voice) utter.voice = voice;
+      utter.onstart = () => voiceToggle.classList.add("speaking");
+      utter.onend = () => voiceToggle.classList.remove("speaking");
+      utter.onerror = () => voiceToggle.classList.remove("speaking");
+      window.speechSynthesis.speak(utter);
+    }
+
+    voiceToggle.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      voiceToggle.classList.toggle("on", voiceEnabled);
+      voiceToggle.setAttribute("aria-pressed", String(voiceEnabled));
+      voiceToggle.textContent = voiceEnabled ? "🔊 Locución: ON" : "🔇 Locución: OFF";
+      if (!voiceEnabled) {
+        stopSpeech();
+      } else {
+        speakCurrentSelection();
+      }
+    });
+
+    function speakCurrentSelection() {
+      if (selection.type === "core") {
+        speakText(CORE.speech);
+      } else if (selection.type === "branch") {
+        const b = BRANCHES.find(x => x.id === selection.branchId);
+        if (b) speakText(b.speech);
+      } else if (selection.type === "protocol") {
+        const b = BRANCHES.find(x => x.id === selection.branchId);
+        const p = b && b.protocols.find(x => x.id === selection.protocolId);
+        if (p) speakText(`${p.title}. Problema que resuelve: ${p.problem} Cómo funciona en Kiro: ${p.how} Origen de la fuente: ${p.where}.`);
+      }
+    }
+
+    function renderTree() {
+      branchesTree.innerHTML = "";
+      BRANCHES.forEach(b => {
+        const isOpen = openBranchId === b.id;
+        const isBranchSelected = selection.type === "branch" && selection.branchId === b.id;
+
+        const group = document.createElement("div");
+        group.className = "branch-group" + (isOpen ? " is-open" : "");
+
+        const bBtn = document.createElement("button");
+        bBtn.type = "button";
+        bBtn.className = "branch-btn" + (isOpen ? " open" : "") + (isBranchSelected ? " selected" : "");
+        bBtn.style.setProperty("--node-color", b.color);
+        bBtn.innerHTML = `
+          <div>
+            <span class="branch-tag">${b.tag}</span>
+            <span class="branch-title">${b.title}</span>
+          </div>
+          <span class="branch-chevron">${isOpen ? "▾" : "▸"}</span>
         `;
-        el.onclick = () => selectBranch(i);
-        el.ondblclick = () => { window.location.href = `MAPA_KIRO_RAMA.html?rama=${b.id}&v=20261204`; };
-        box.appendChild(el);
+        bBtn.addEventListener("click", () => {
+          openBranchId = b.id;
+          selection = { type: "branch", branchId: b.id };
+          renderAll(true);
+        });
+        group.appendChild(bBtn);
+
+        const leaves = document.createElement("div");
+        leaves.className = "leaves-tree";
+        b.protocols.forEach(p => {
+          const isLeafSelected = selection.type === "protocol" && selection.branchId === b.id && selection.protocolId === p.id;
+          const lBtn = document.createElement("button");
+          lBtn.type = "button";
+          lBtn.className = "leaf-btn" + (isLeafSelected ? " selected" : "");
+          lBtn.style.setProperty("--leaf-color", p.color);
+          lBtn.innerHTML = `
+            <div class="leaf-top">
+              <span class="leaf-id">PROTOCOLO ${p.id}</span>
+              <span class="leaf-src">📁 ${p.where}</span>
+            </div>
+            <span class="leaf-name">${p.short}</span>
+          `;
+          lBtn.addEventListener("click", () => {
+            openBranchId = b.id;
+            selection = { type: "protocol", branchId: b.id, protocolId: p.id };
+            renderAll(true);
+          });
+          leaves.appendChild(lBtn);
+        });
+
+        group.appendChild(leaves);
+        branchesTree.appendChild(group);
       });
-      selectBranch(0);
+
+      coreNodeBtn.classList.toggle("selected", selection.type === "core");
     }
 
-    function drawLines() {
-      svg.innerHTML = '';
-      BRANCHES.forEach((b, i) => {
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', '50%');
-        line.setAttribute('y1', '50%');
-        line.setAttribute('x2', b.pos[0] + '%');
-        line.setAttribute('y2', b.pos[1] + '%');
-        line.setAttribute('stroke', i === activeIdx ? b.color : 'rgba(148,163,184,0.25)');
-        line.setAttribute('stroke-width', i === activeIdx ? '3' : '1.5');
-        if (i === activeIdx) line.setAttribute('stroke-dasharray', '6 4');
-        svg.appendChild(line);
-      });
+    function renderDetail() {
+      const badge = document.getElementById("dBadge");
+      const title = document.getElementById("dTitle");
+      const l1 = document.getElementById("dLabel1");
+      const t1 = document.getElementById("dText1");
+      const l2 = document.getElementById("dLabel2");
+      const b2 = document.getElementById("dBody2");
+      const l3 = document.getElementById("dLabel3");
+      const t3 = document.getElementById("dText3");
+
+      if (selection.type === "core") {
+        badge.textContent = CORE.badge;
+        badge.style.color = CORE.color;
+        badge.style.borderColor = CORE.color;
+        title.textContent = CORE.title;
+        l1.textContent = CORE.label1;
+        t1.textContent = CORE.text1;
+        l2.textContent = CORE.label2;
+        const ul = document.createElement("ul");
+        BRANCHES.forEach(b => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quick-item-btn";
+          btn.textContent = `${b.title} (${b.protocols.length} protocolos)`;
+          btn.addEventListener("click", () => {
+            openBranchId = b.id;
+            selection = { type: "branch", branchId: b.id };
+            renderAll(true);
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        b2.innerHTML = "";
+        b2.appendChild(ul);
+        l3.textContent = CORE.label3;
+        t3.textContent = CORE.text3;
+      } else if (selection.type === "branch") {
+        const b = BRANCHES.find(x => x.id === selection.branchId);
+        badge.textContent = b.tag;
+        badge.style.color = b.color;
+        badge.style.borderColor = b.color;
+        title.textContent = b.title;
+        l1.textContent = "🎯 Qué resuelve esta rama";
+        t1.textContent = b.desc;
+        l2.textContent = "📋 Protocolos desplegados en el árbol";
+        const ul = document.createElement("ul");
+        b.protocols.forEach(p => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quick-item-btn";
+          btn.textContent = p.title;
+          btn.addEventListener("click", () => {
+            openBranchId = b.id;
+            selection = { type: "protocol", branchId: b.id, protocolId: p.id };
+            renderAll(true);
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+        b2.innerHTML = "";
+        b2.appendChild(ul);
+        l3.textContent = "📁 Orígenes de las fuentes";
+        t3.textContent = b.sources;
+      } else if (selection.type === "protocol") {
+        const b = BRANCHES.find(x => x.id === selection.branchId);
+        const p = b.protocols.find(x => x.id === selection.protocolId);
+        badge.textContent = `PROTOCOLO ${p.id}`;
+        badge.style.color = p.color;
+        badge.style.borderColor = p.color;
+        title.textContent = p.title;
+        l1.textContent = "🎯 Qué problema resuelve";
+        t1.textContent = p.problem;
+        l2.textContent = "⚙️ Cómo funciona en Kiro";
+        b2.innerHTML = `<p>${p.how}</p>`;
+        l3.textContent = "📁 Origen de las fuentes";
+        t3.textContent = p.where;
+      }
     }
 
-    function selectBranch(idx) {
-      activeIdx = idx;
-      const b = BRANCHES[idx];
-      document.getElementById('dBadge').textContent = b.tag;
-      document.getElementById('dBadge').style.color = b.color;
-      document.getElementById('dBadge').style.borderColor = b.color;
-      document.getElementById('dTitle').textContent = b.title;
-      document.getElementById('dDesc').textContent = b.desc;
-      document.getElementById('dList').innerHTML = b.items.map(x => `<li>${x}</li>`).join('');
-      const link = document.getElementById('dLink');
-      link.href = `MAPA_KIRO_RAMA.html?rama=${b.id}&v=20261204`;
-      link.style.background = b.color;
-      document.querySelectorAll('.branch-card').forEach((c, i) => c.classList.toggle('active', i === idx));
-      drawLines();
+    function renderAll(shouldSpeak) {
+      renderTree();
+      renderDetail();
+      if (shouldSpeak) speakCurrentSelection();
     }
 
-    render();
+    coreNodeBtn.addEventListener("click", () => {
+      selection = { type: "core" };
+      renderAll(true);
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    renderAll(false);
   </script>
 </body>
 </html>
