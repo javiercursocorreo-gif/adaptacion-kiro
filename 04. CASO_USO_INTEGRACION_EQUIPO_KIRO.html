@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04. Caso de Uso: Integración en Equipo (Kiro + GitLab)</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 860px; margin: 0 auto; padding: 36px 20px 56px; }
+    .back { display:inline-block; margin-bottom:18px; color: var(--accent); text-decoration:none; font-weight:700; font-size:0.95rem; }
+    .badge { display:inline-block; background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+    h1 { font-size: 1.85rem; margin: 0 0 10px; color: #fff; line-height: 1.25; }
+    .sub { color: var(--muted); font-size: 1.02rem; margin: 0 0 28px; }
+    .box { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px 24px; margin-bottom: 18px; }
+    .box h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    .box ul, .box ol { margin: 8px 0 0; padding-left: 20px; color: #e2e8f0; }
+    .box li { margin-bottom: 8px; }
+    .highlight { border-left: 4px solid var(--green); background: rgba(16,185,129,0.08); }
+    .questions { border-left: 4px solid var(--accent); background: rgba(56,189,248,0.08); }
+    code { background: rgba(15,23,42,0.7); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html?v=20261205">◀ Volver al Portal de Entregables</a>
+    <div><span class="badge">04 · CASO DE USO PRÁCTICO · EQUIPO SIN CONFLICTOS</span></div>
+    <h1>Ejemplo de Caso de Uso de Integración en Equipo (Kiro + GitLab)</h1>
+    <p class="sub">Cómo trabajar 3–4 colaboradores en paralelo sobre una misma propuesta o análisis funcional sin pasarse correos con versiones ni pisarse los archivos.</p>
+
+    <div class="box">
+      <h2>1. El Problema Habitual</h2>
+      <p>Cuando varias personas preparan juntas una <strong>Propuesta Comercial</strong> o un <strong>Análisis Funcional</strong>, el flujo clásico acaba en documentos repetidos por correo (<code>Propuesta_v3_FINAL_OK2.docx</code>), formatos distintos y cifras técnicas que no coinciden con las económicas.</p>
+    </div>
+
+    <div class="box highlight">
+      <h2>2. La Solución: Carpetas Exclusivas + Punto de Control con Kiro</h2>
+      <ul>
+        <li><strong>Carpeta propia por colaborador (cero conflictos):</strong> En el repositorio de GitLab cada especialidad tiene su carpeta aislada:<br/>
+          • <code>aportaciones/01_funcional/</code> <em>(requisitos y análisis de Gap)</em><br/>
+          • <code>aportaciones/02_tecnico/</code> <em>(arquitectura, integraciones y riesgos)</em><br/>
+          • <code>aportaciones/03_plan_economico/</code> <em>(fases, plazos y costes)</em>
+        </li>
+        <li><strong>Mismo estándar sin esfuerzo:</strong> Todos trabajan con su Amazon Kiro dentro de su carpeta usando el mismo tono corporativo actualizado automáticamente con el <strong>Core Vivo</strong>.</li>
+        <li><strong>Tu «Punto de Control» en 1 clic:</strong> Cuando cada colaborador sube su parte a GitLab, tú pides a Kiro: <em>«Audita e integra las aportaciones del equipo»</em>.</li>
+        <li><strong>Auditoría e integración automática:</strong> Kiro detecta <strong>incoherencias cruzadas</strong> (ej. que el plazo técnico no contradiga al presupuesto ni falten citas fuente), genera un <strong>feedback automático por colaborador</strong> y ensambla el <strong>informe / dashboard HTML ejecutivo único</strong> listo para revisar y presentar al cliente.</li>
+      </ul>
+    </div>
+
+    <div class="box questions">
+      <h2>3. Dos Preguntas para Adaptarlo a Vuestro Equipo</h2>
+      <ol>
+        <li><em>¿Qué entregables concretos preparáis hoy entre varias personas (ofertas, análisis funcionales, auditorías, informes mensuales…)?</em></li>
+        <li><em>¿Qué es lo que más tiempo os hace perder al juntar el trabajo de todos (versiones repetidas, formatos distintos, cifras que no cuadran)?</em></li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
