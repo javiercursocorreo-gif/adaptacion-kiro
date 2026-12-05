@@ -565,16 +565,21 @@
       }
     });
 
+    function cleanForSpeech(s) {
+      return String(s || "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
+    }
+
     function speakCurrentSelection() {
       if (selection.type === "core") {
-        speakText(CORE.speech);
+        const ramas = BRANCHES.map(b => cleanForSpeech(b.title)).join(". ");
+        speakText(`${cleanForSpeech(CORE.title)}. Qué es este Core: ${CORE.text1} Las 4 ramas del árbol son: ${ramas}.`);
       } else if (selection.type === "branch") {
         const b = BRANCHES.find(x => x.id === selection.branchId);
-        if (b) speakText(b.speech);
+        if (b) speakText(`${cleanForSpeech(b.title)}. Qué resuelve esta rama: ${b.desc} Orígenes de las fuentes: ${b.sources}.`);
       } else if (selection.type === "protocol") {
         const b = BRANCHES.find(x => x.id === selection.branchId);
         const p = b && b.protocols.find(x => x.id === selection.protocolId);
-        if (p) speakText(`${p.title}. Problema que resuelve: ${p.problem} Cómo funciona en Kiro: ${p.how} Origen de la fuente: ${p.where}.`);
+        if (p) speakText(`${p.title}. Qué problema resuelve: ${p.problem} Cómo funciona en Kiro: ${p.how} Origen de las fuentes: ${p.where}.`);
       }
     }
 
