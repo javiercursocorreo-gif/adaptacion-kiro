@@ -1432,6 +1432,11 @@ def empaquetar_plantilla_zip():
 
 ## 5. ACTUALIZACIÓN VIVA DEL CORE (CAPA 2 BAJO DEMANDA)
 - Cuando el usuario diga *"Actualiza mi Core"* o *"Comprueba actualizaciones del Core"*, ejecuta `python3 actualizar_core_kiro.py` y resume qué ficheros de gobernanza se han actualizado (sin tocar `fuentes_datos/` ni `informes/`).
+
+## 6. ESCRITURA SEGURA DE ARCHIVOS (WINDOWS / MAC Y NUBE)
+- Al generar documentos o binarios (`.pdf`, `.docx`, `.xlsx`, imágenes), escríbelos primero en un archivo temporal o en memoria y muévelos al destino final solo cuando estén completos (nunca crees archivos vacíos con `>` antes de validar).
+- En Windows, si el archivo destino está abierto y bloqueado por un visor, no reintentes sobrescribirlo ni dejes temporales: avisa al usuario para que cierre el visor o guarda una nueva versión (`_v2`).
+- Verifica siempre que el archivo final tiene tamaño `> 0 bytes` y estructura válida antes de entregarlo.
 """
     with open(os.path.join(temp_dir, "AGENTS.md"), "w", encoding="utf-8") as f:
         f.write(agents_md)
@@ -1444,6 +1449,7 @@ inclusion: always
 - Tono formal, sobrio y ejecutivo (sin relleno ni preámbulos).
 - Cero cifras inventadas: toda afirmación debe citar el documento fuente (`Quote-First`).
 - Los cuadros de mando se entregan como archivo HTML único autónomo en `informes/`.
+- **Escritura Segura (Windows / Mac y Nube):** al generar binarios (`.pdf`, `.docx`, `.xlsx`, imágenes), escríbelos primero en un temporal o en memoria y muévelos al destino solo al terminar (nunca crees archivos vacíos con `>` antes de validar); si en Windows está abierto/bloqueado por un visor, no reintentes sobrescribir ni dejes temporales (avisa para cerrar el visor o guarda `_v2`); verifica siempre tamaño `> 0 bytes` y estructura válida antes de entregar.
 """
     with open(os.path.join(temp_dir, ".kiro", "steering", "gobernanza.md"), "w", encoding="utf-8") as f:
         f.write(steering_gov)
@@ -1602,7 +1608,7 @@ pause
         f.write(bat_content)
 
     # 11. Sistema Core Vivo en 3 Capas (VERSION_CORE_KIRO.txt + actualizar_core_kiro.py + programadores diarios)
-    version_core_txt = "1.5|04/12/2026|Core Vivo 3 Capas + Caso Uso Integración Equipo + Skills verifica/relevo\n"
+    version_core_txt = "1.6|05/12/2026|Escritura Segura de Archivos (Windows/Mac y Nube) + Core Vivo 3 Capas\n"
     with open(os.path.join(temp_dir, "VERSION_CORE_KIRO.txt"), "w", encoding="utf-8") as f:
         f.write(version_core_txt)
 
