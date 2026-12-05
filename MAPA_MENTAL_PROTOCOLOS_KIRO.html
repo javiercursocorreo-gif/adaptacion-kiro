@@ -493,7 +493,7 @@
     ];
 
     let voiceEnabled = true;
-    let openBranchId = "1";
+    let openBranchId = null;
     let selection = { type: "core" };
 
     const voiceToggle = document.getElementById("voiceToggle");
@@ -578,8 +578,9 @@
           <span class="branch-chevron">${isOpen ? "▾" : "▸"}</span>
         `;
         bBtn.addEventListener("click", () => {
-          openBranchId = b.id;
-          selection = { type: "branch", branchId: b.id };
+          const wasOpen = openBranchId === b.id;
+          openBranchId = wasOpen ? null : b.id;
+          selection = wasOpen ? { type: "core" } : { type: "branch", branchId: b.id };
           renderAll(true);
         });
         group.appendChild(bBtn);
@@ -702,6 +703,7 @@
     }
 
     coreNodeBtn.addEventListener("click", () => {
+      openBranchId = null;
       selection = { type: "core" };
       renderAll(true);
     });
