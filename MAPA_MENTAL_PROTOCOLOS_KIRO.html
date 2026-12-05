@@ -500,11 +500,15 @@
     const coreNodeBtn = document.getElementById("coreNodeBtn");
     const branchesTree = document.getElementById("branchesTree");
 
+    let speakTimer = null;
+    window._currentUtterance = null;
+
     function pickSpanishVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       return (
-        voices.find(v => v.lang && v.lang.toLowerCase() === "es-es" && /mónica|monica|jorge|paulina|google|luciana/i.test(v.name)) ||
+        voices.find(v => v.localService && v.lang && v.lang.toLowerCase() === "es-es" && /mónica|monica|jorge|paulina|luciana/i.test(v.name)) ||
+        voices.find(v => v.localService && v.lang && v.lang.toLowerCase().startsWith("es")) ||
         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es-es")) ||
         voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) ||
         null
@@ -512,6 +516,10 @@
     }
 
     function stopSpeech() {
+      if (speakTimer) {
+        clearTimeout(speakTimer);
+        speakTimer = null;
+      }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
@@ -519,17 +527,30 @@
     }
 
     function speakText(text) {
-      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      const synth = window.speechSynthesis;
+      const wasBusy = synth.speaking || synth.pending;
       stopSpeech();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "es-ES";
-      utter.rate = 1.0;
-      const voice = pickSpanishVoice();
-      if (voice) utter.voice = voice;
-      utter.onstart = () => voiceToggle.classList.add("speaking");
-      utter.onend = () => voiceToggle.classList.remove("speaking");
-      utter.onerror = () => voiceToggle.classList.remove("speaking");
-      window.speechSynthesis.speak(utter);
+
+      const runSpeak = () => {
+        const utter = new SpeechSynthesisUtterance(text);
+        window._currentUtterance = utter;
+        utter.lang = "es-ES";
+        utter.rate = 0.98;
+        const voice = pickSpanishVoice();
+        if (voice) utter.voice = voice;
+        utter.onstart = () => voiceToggle.classList.add("speaking");
+        utter.onend = () => voiceToggle.classList.remove("speaking");
+        utter.onerror = () => voiceToggle.classList.remove("speaking");
+        try { synth.resume(); } catch (_) {}
+        synth.speak(utter);
+      };
+
+      if (wasBusy) {
+        speakTimer = setTimeout(runSpeak, 60);
+      } else {
+        runSpeak();
+      }
     }
 
     voiceToggle.addEventListener("click", () => {
