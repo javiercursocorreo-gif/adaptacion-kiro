@@ -1,1 +1,1 @@
-1.7|05/12/2026|Kiro Reviewer (IDE 1.6.8+) + Escritura Segura + Fuentes Primarias
+1.8|06/12/2026|Optimización Interna Kiro (Poda, Ondas Specs, Hooks Zero-Idle, Prefijos Sandbox)

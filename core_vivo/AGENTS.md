@@ -25,3 +25,12 @@
 - Al generar documentos o binarios (`.pdf`, `.docx`, `.xlsx`, imágenes), escríbelos primero en un archivo temporal o en memoria y muévelos al destino final solo cuando estén completos (nunca crees archivos vacíos con `>` antes de validar).
 - En Windows, si el archivo destino está abierto y bloqueado por un visor, no reintentes sobrescribirlo ni dejes temporales: avisa al usuario para que cierre el visor o guarda una nueva versión (`_v2`).
 - Verifica siempre que el archivo final tiene tamaño `> 0 bytes` y estructura válida antes de entregarlo.
+
+## 7. OPTIMIZACIÓN INTERNA DEL MOTOR KIRO (INTROSPECCIÓN)
+1. **Higiene y Poda Continua:** Mantén `AGENTS.md` compacto (mueve históricos cerrados a `.kiro/specs/` o archivo) y audita `.kiro/steering/` dentro del límite de 32 archivos.
+2. **Mode Auto y Chats Limpios:** Usa **Mode Auto** (−30% créditos) para flujo diario y abre chats limpios para auditorías mecánicas puntuales.
+3. **Ondas Paralelas en Specs y Lotes:** Agrupa tareas masivas en ondas paralelas en `.kiro/specs/*/tasks.md` y usa scripts Python deterministas para ediciones repetitivas.
+4. **Comandos Simples por Prefijo:** Prefiere órdenes únicas simples en terminal (sin `&&`, `;`, `|`, `>`) para aprovechar las listas blancas de `sandbox.json` y `permissions.yaml`.
+5. **Checkboxes `* [ ]` en `tasks.md`:** Mantén actualizado el progreso vivo en `tasks.md` paso a paso sin pedir confirmaciones manuales intermedias.
+6. **Cross-Device Memory Sync + `relevo.md`:** Cuando un chat supere varias rondas, genera `relevo.md` y abre un chat limpio apoyado en la memoria sincronizada.
+7. **Hooks Zero-Idle:** Automatiza validaciones recurrentes en `.kiro/hooks/*.json` (`PreToolUse`, `PostFileSave`, `PromptSubmit`) sin sondeos manuales.
