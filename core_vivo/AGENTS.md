@@ -26,11 +26,10 @@
 - En Windows, si el archivo destino está abierto y bloqueado por un visor, no reintentes sobrescribirlo ni dejes temporales: avisa al usuario para que cierre el visor o guarda una nueva versión (`_v2`).
 - Verifica siempre que el archivo final tiene tamaño `> 0 bytes` y estructura válida antes de entregarlo.
 
-## 7. OPTIMIZACIÓN INTERNA DEL MOTOR KIRO (INTROSPECCIÓN)
-1. **Higiene y Poda Continua:** Mantén `AGENTS.md` compacto (mueve históricos cerrados a `.kiro/specs/` o archivo) y audita `.kiro/steering/` dentro del límite de 32 archivos.
-2. **Mode Auto y Chats Limpios:** Usa **Mode Auto** (−30% créditos) para flujo diario y abre chats limpios para auditorías mecánicas puntuales.
-3. **Ondas Paralelas en Specs y Lotes:** Agrupa tareas masivas en ondas paralelas en `.kiro/specs/*/tasks.md` y usa scripts Python deterministas para ediciones repetitivas.
-4. **Comandos Simples por Prefijo:** Prefiere órdenes únicas simples en terminal (sin `&&`, `;`, `|`, `>`) para aprovechar las listas blancas de `sandbox.json` y `permissions.yaml`.
-5. **Checkboxes `* [ ]` en `tasks.md`:** Mantén actualizado el progreso vivo en `tasks.md` paso a paso sin pedir confirmaciones manuales intermedias.
-6. **Cross-Device Memory Sync + `relevo.md`:** Cuando un chat supere varias rondas, genera `relevo.md` y abre un chat limpio apoyado en la memoria sincronizada.
-7. **Hooks Zero-Idle:** Automatiza validaciones recurrentes en `.kiro/hooks/*.json` (`PreToolUse`, `PostFileSave`, `PromptSubmit`) sin sondeos manuales.
+## 7. OPTIMIZACIÓN INTERNA DEL MOTOR KIRO Y CONTEXT ENGINEERING
+1. **Higiene, Poda Continua y Regla *Sandwich*:** Mantén `AGENTS.md` compacto (`< 150` líneas activas) con el 20% de reglas críticas en los extremos, audita `.kiro/steering/` dentro del límite de 32 archivos y consulta `INDICE_PROYECTO.yaml` bajo demanda antes de explorar carpetas.
+2. **Mode Auto y *Think in Code*:** Usa **Mode Auto** (−30% créditos) y ejecuta 1 script breve agregado (Python/grep) para auditorías o conteos en vez de leer decenas de archivos secuencialmente.
+3. **Ondas Paralelas y Estado Tipado JSON:** Agrupa tareas masivas en ondas paralelas en `.kiro/specs/*/tasks.md` (checkboxes `* [ ]`) y registra hitos verificados en `estado_tareas.json` (`"passes": true/false`).
+4. **Comandos Simples por Prefijo:** Prefiere órdenes únicas simples en terminal (sin `&&`, `;`, `|`, `>`) para aprovechar `sandbox.json` y `permissions.yaml`.
+5. **Relevo Proactivo (~65%) + Cross-Device Sync:** Cuando el chat alcance ~65% de contexto, extrae hechos exactos a `relevo.md` y abre un chat limpio antes de la truncación automática.
+6. **Hooks Zero-Idle + Sensor Pre-Push:** Automatiza validaciones en `.kiro/hooks/*.json` (`PreToolUse`, `PostFileSave`, `PromptSubmit`) y pasa `python3 validar_entrega_kiro.py` antes de hacer push.

@@ -682,7 +682,7 @@ def generar_html():
     <ul>
         <li><strong>Steering (<code>.kiro/steering/</code> + <code>AGENTS.md</code>), Poda (Nivel 6) y Conversión Video/Fuente-to-Skill:</strong> <code>AGENTS.md</code> opera siempre en modo <em>always</em> (sin frontmatter), mientras que los archivos en <code>.kiro/steering/</code> usan YAML (<code>inclusion: always | fileMatch | auto | manual</code>) y referencias vivas <code>#[[file:...]]</code>. Cuando un vídeo, tutorial o guía enseñe una metodología completa reutilizable, tras evaluarla y aprobarse se materializa directamente en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code>, aplicando además <strong>Poda periódica (Nivel 6)</strong> para retirar o fusionar ficheros redundantes dentro del límite de 32 archivos.</li>
         <li><strong>Specs (<code>.kiro/specs/</code>) y Checkpoints:</strong> Flujo <code>requirements.md</code> (notación EARS + <em>Analyze Requirements</em>) ➔ <code>design.md</code> ➔ <code>tasks.md</code> en ondas paralelas, con revisión visual (<em>Markdown Review</em>) y puntos de control (<em>Checkpoints &amp; Rewind</em>).</li>
-        <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Agent Evals ligeros, Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code>/<code>PromptSubmit</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito), actuando como <strong>Agent Evals ligeros</strong> y automatizaciones <em>Zero-Idle</em> sin sondeos manuales. Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4; autorizar comandos simples de una sola orden por prefijo en <code>sandbox.json</code>/<code>permissions.yaml</code> (sin <code>&&</code> ni <code>|</code>), ejecutar lotes repetitivos en ondas paralelas de <code>tasks.md</code> (con checkboxes <code>* [ ]</code>) o scripts Python deterministas, y combinar <strong>Cross-Device Memory Sync</strong> con <code>relevo.md</code> para abrir chats limpios sin arrastrar contexto.</li>
+        <li><strong>Hooks (<code>.kiro/hooks/*.json</code>), Agent Evals ligeros, Sandbox y Mode Auto:</strong> Los triggers <code>PreToolUse</code>/<code>PostFileSave</code>/<code>PromptSubmit</code> usan acciones <code>command</code> o <code>agent</code> (código de salida <code>2</code> para bloqueo explícito), actuando como <strong>Agent Evals ligeros</strong> y automatizaciones <em>Zero-Idle</em> sin sondeos manuales. Usar el modelo <strong>Auto</strong> ahorra ~30% de créditos frente a fijar Sonnet 4; autorizar comandos simples de una sola orden por prefijo en <code>sandbox.json</code>/<code>permissions.yaml</code> (sin <code>&&</code> ni <code>|</code>), ejecutar lotes repetitivos en ondas paralelas de <code>tasks.md</code> (con checkboxes <code>* [ ]</code>) o scripts <em>Think in Code</em>, aplicar la regla <em>Sandwich</em> en <code>AGENTS.md</code>, usar puntero <code>INDICE_PROYECTO.yaml</code>, estado tipado <code>estado_tareas.json</code>, sensor pre-push <code>validar_entrega_kiro.py</code> y combinar <strong>Cross-Device Memory Sync</strong> con <code>relevo.md</code> proactivo al ~65% de contexto.</li>
         <li><strong>Consejo Crítico Multi-Experto (<code>.kiro/steering/roast-room.md</code>):</strong> Skill con <code>inclusion: auto</code> (invocable también con <code>/roast-room</code>) con dos modos: <strong>Modo A</strong> (perfiles reales de negocio/inversión: Bezos, Buffett, Graham, Hormozi, Gary V, Martell, Wickman) y <strong>Modo B</strong> (5 arquetipos universales: Escéptico, Primeros Principios, Expansionista, Externo, Ejecutor + Presidente) para cualquier decisión cotidiana o técnica en 3 rondas con veredicto puntuado.</li>
         <li><strong>Actualización Viva del Core en 3 Capas (<code>core_vivo/</code>):</strong> <code>actualizar_core_kiro.py</code> mantiene al día <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages sin tocar jamás <code>fuentes_datos/</code> ni <code>informes/</code>: <strong>Capa 1</strong> automática diaria a las 09:00 / al arrancar (0 tokens, vía <code>activar_actualizacion_diaria</code>), <strong>Capa 2</strong> en chat diciendo <em>«Actualiza mi Core»</em>, y <strong>Capa 3</strong> manual desde el portal.</li>
     </ul>
@@ -1269,7 +1269,7 @@ def compilar_pdf_reportlab():
     story.append(Paragraph("Al sincronizar tu carpeta con GitLab, el pipeline <code>.gitlab-ci.yml</code> toma automáticamente tus dashboards e informes HTML y los publica en una dirección web privada de tu empresa (<b>GitLab Pages</b>), accesible desde cualquier dispositivo sin configurar servidores. Antes de abrir un <i>Merge Request</i>, <b>Kiro Reviewer</b> (<code>Kiro IDE 1.6.8+</code> / CLI) ejecuta una revisión automática de la rama actual para detectar errores o incoherencias; además, la regla de <b>Escritura Segura</b> obliga a generar binarios (<code>.pdf</code>, <code>.docx</code>, <code>.xlsx</code>) en temporal/memoria, respetar visores abiertos en Windows y comprobar tamaño <code>&gt; 0 bytes</code>.", body_style))
 
     story.append(Paragraph("3.8 Steering, Specs (EARS), Hooks y Kiro Powers: Automatización Determinista", h1_style))
-    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Cuando un vídeo o guía enseñe una metodología completa reutilizable, tras aprobarse se materializa en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code> (<b>Video/Fuente-to-Skill</b>), aplicando <b>Poda periódica (Nivel 6)</b> para retirar reglas redundantes dentro del límite de 32 archivos y mantener <code>AGENTS.md</code> ligero. Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>PreToolUse</code>/<code>PostFileSave</code>/<code>PromptSubmit</code> con <code>exit 2</code>, actuando como <b>Agent Evals ligeros</b> y automatizaciones <i>Zero-Idle</i> sin sondeos), junto a la regla del <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y el protocolo de gobernanza propio <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>, con <b>Modo A</b> y <b>Modo B</b> en 3 rondas). Además: usa <b>Mode Auto</b> (−30% créditos), organiza lotes repetitivos en ondas paralelas de <code>tasks.md</code> (con checkboxes <code>* [ ]</code>) o scripts Python deterministas, autoriza comandos simples por prefijo en <code>sandbox.json</code>/<code>permissions.yaml</code> (sin <code>&&amp;</code> ni <code>|</code>), y combina <b>Cross-Device Memory Sync</b> con <code>relevo.md</code> para abrir chats limpios sin arrastrar contexto. El sistema <b>Core Vivo en 3 Capas</b> (<code>actualizar_core_kiro.py</code>) actualiza <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages cada mañana (0 tokens) o diciendo <i>«Actualiza mi Core»</i>.", body_style))
+    story.append(Paragraph("Para no reescribir prompts largos ni olvidar restricciones clave (<i>Drift</i>), Amazon Kiro permite guardar <b>Skills reutilizables</b> en <code>.kiro/steering/</code> (<code>always | fileMatch | auto | manual</code>) y <b>Specs EARS</b> en <code>.kiro/specs/</code>. Cuando un vídeo o guía enseñe una metodología completa reutilizable, tras aprobarse se materializa en un nuevo fichero <code>.kiro/steering/&lt;nombre&gt;.md</code> (<b>Video/Fuente-to-Skill</b>), aplicando <b>Poda periódica (Nivel 6)</b> para retirar reglas redundantes dentro del límite de 32 archivos y mantener <code>AGENTS.md</code> ligero (regla <i>Sandwich</i>). Integrados como <b>Fábrica de Conocimiento en 3 Pilares</b>: <b>Steering</b> + <b>Specs</b> + <b>Hooks</b> (<code>PreToolUse</code>/<code>PostFileSave</code>/<code>PromptSubmit</code> con <code>exit 2</code>, actuando como <b>Agent Evals ligeros</b> junto a <code>validar_entrega_kiro.py</code> y automatizaciones <i>Zero-Idle</i>), junto al <b>Blueprint Previo</b> (<b>Scout ➔ Maker ➔ Checker</b>) y <b>Roast Room</b> (<code>.kiro/steering/roast-room.md</code>). Además: usa <b>Mode Auto</b> (−30% créditos), puntero <code>INDICE_PROYECTO.yaml</code>, scripts <i>Think in Code</i>, ondas paralelas en <code>tasks.md</code> + <code>estado_tareas.json</code> (<code>passes</code>), comandos simples por prefijo en <code>sandbox.json</code>, y <b>Cross-Device Memory Sync</b> + <code>relevo.md</code> proactivo al ~65% de contexto. El sistema <b>Core Vivo en 3 Capas</b> (<code>actualizar_core_kiro.py</code>) actualiza <code>AGENTS.md</code>, <code>.kiro/steering/</code> y <code>.kiro/hooks/</code> desde GitHub Pages cada mañana (0 tokens).", body_style))
 
     # PAGE 5: FASE 4 PUESTA EN MARCHA Y MATRIZ
     story.append(Paragraph("FASE 4: PUESTA EN MARCHA EN 1 CLIC (PLANTILLA UNIVERSAL CON ROLLBACK)", phase_style))
@@ -1438,17 +1438,77 @@ def empaquetar_plantilla_zip():
 - En Windows, si el archivo destino está abierto y bloqueado por un visor, no reintentes sobrescribirlo ni dejes temporales: avisa al usuario para que cierre el visor o guarda una nueva versión (`_v2`).
 - Verifica siempre que el archivo final tiene tamaño `> 0 bytes` y estructura válida antes de entregarlo.
 
-## 7. OPTIMIZACIÓN INTERNA DEL MOTOR KIRO (INTROSPECCIÓN)
-1. **Higiene y Poda Continua:** Mantén `AGENTS.md` compacto (mueve históricos cerrados a `.kiro/specs/` o archivo) y audita `.kiro/steering/` dentro del límite de 32 archivos.
-2. **Mode Auto y Chats Limpios:** Usa **Mode Auto** (−30% créditos) para flujo diario y abre chats limpios para auditorías mecánicas puntuales.
-3. **Ondas Paralelas en Specs y Lotes:** Agrupa tareas masivas en ondas paralelas en `.kiro/specs/*/tasks.md` y usa scripts Python deterministas para ediciones repetitivas.
-4. **Comandos Simples por Prefijo:** Prefiere órdenes únicas simples en terminal (sin `&&`, `;`, `|`, `>`) para aprovechar las listas blancas de `sandbox.json` y `permissions.yaml`.
-5. **Checkboxes `* [ ]` en `tasks.md`:** Mantén actualizado el progreso vivo en `tasks.md` paso a paso sin pedir confirmaciones manuales intermedias.
-6. **Cross-Device Memory Sync + `relevo.md`:** Cuando un chat supere varias rondas, genera `relevo.md` y abre un chat limpio apoyado en la memoria sincronizada.
-7. **Hooks Zero-Idle:** Automatiza validaciones recurrentes en `.kiro/hooks/*.json` (`PreToolUse`, `PostFileSave`, `PromptSubmit`) sin sondeos manuales.
+## 7. OPTIMIZACIÓN INTERNA DEL MOTOR KIRO Y CONTEXT ENGINEERING
+1. **Higiene, Poda Continua y Regla *Sandwich*:** Mantén `AGENTS.md` compacto (`< 150` líneas activas) con el 20% de reglas críticas en los extremos, audita `.kiro/steering/` dentro del límite de 32 archivos y consulta `INDICE_PROYECTO.yaml` bajo demanda antes de explorar carpetas.
+2. **Mode Auto y *Think in Code*:** Usa **Mode Auto** (−30% créditos) y ejecuta 1 script breve agregado (Python/grep) para auditorías o conteos en vez de leer decenas de archivos secuencialmente.
+3. **Ondas Paralelas y Estado Tipado JSON:** Agrupa tareas masivas en ondas paralelas en `.kiro/specs/*/tasks.md` (checkboxes `* [ ]`) y registra hitos verificados en `estado_tareas.json` (`"passes": true/false`).
+4. **Comandos Simples por Prefijo:** Prefiere órdenes únicas simples en terminal (sin `&&`, `;`, `|`, `>`) para aprovechar `sandbox.json` y `permissions.yaml`.
+5. **Relevo Proactivo (~65%) + Cross-Device Sync:** Cuando el chat alcance ~65% de contexto, extrae hechos exactos a `relevo.md` y abre un chat limpio antes de la truncación automática.
+6. **Hooks Zero-Idle + Sensor Pre-Push:** Automatiza validaciones en `.kiro/hooks/*.json` (`PreToolUse`, `PostFileSave`, `PromptSubmit`) y pasa `python3 validar_entrega_kiro.py` antes de hacer push.
 """
     with open(os.path.join(temp_dir, "AGENTS.md"), "w", encoding="utf-8") as f:
         f.write(agents_md)
+
+    indice_yaml = """# INDICE_PROYECTO.yaml — Puntero estructural ligero (< 1.000 tokens)
+version: 2026-12-06
+rutas:
+  reglas: ["AGENTS.md", ".kiro/steering/"]
+  specs: ".kiro/specs/"
+  hooks: ".kiro/hooks/"
+  entregables: "informes/"
+  estado_json: "estado_tareas.json"
+  validador: "validar_entrega_kiro.py"
+"""
+    with open(os.path.join(temp_dir, "INDICE_PROYECTO.yaml"), "w", encoding="utf-8") as f:
+        f.write(indice_yaml)
+
+    estado_json = """{
+  "actualizado": "2026-12-06",
+  "tareas": [
+    {"id": "SPEC-GAP-01", "descripcion": "Matriz GAP funcional validada contra fuentes", "passes": false}
+  ]
+}
+"""
+    with open(os.path.join(temp_dir, "estado_tareas.json"), "w", encoding="utf-8") as f:
+        f.write(estado_json)
+
+    validador_py = """#!/usr/bin/env python3
+\"\"\"Sensor determinista pre-push para entregables Kiro (HTML, JSON, PDF > 0 bytes).\"\"\"
+import json, os, sys
+
+def main():
+    rutas = sys.argv[1:]
+    if not rutas:
+        print("Uso: python3 validar_entrega_kiro.py <archivo1> ...")
+        return
+    errores = []
+    for r in rutas:
+        if not os.path.exists(r) or os.path.getsize(r) == 0:
+            errores.append(f"Falta o vacío: {r}")
+            continue
+        ext = os.path.splitext(r)[1].lower()
+        if ext == ".json":
+            try:
+                json.load(open(r, encoding="utf-8"))
+            except Exception as e:
+                errores.append(f"JSON inválido {r}: {e}")
+        elif ext in (".html", ".htm"):
+            t = open(r, encoding="utf-8", errors="replace").read().lower()
+            if "<html" not in t or "</html>" not in t:
+                errores.append(f"HTML incompleto: {r}")
+        elif ext == ".pdf":
+            if not open(r, "rb").read(4).startswith(b"%PDF"):
+                errores.append(f"PDF inválido: {r}")
+    if errores:
+        print("❌ ERRORES:", errores)
+        sys.exit(1)
+    print(f"✅ Validación Kiro OK ({len(rutas)} archivos).")
+
+if __name__ == "__main__":
+    main()
+"""
+    with open(os.path.join(temp_dir, "validar_entrega_kiro.py"), "w", encoding="utf-8") as f:
+        f.write(validador_py)
 
     # 3. .kiro/steering/gobernanza.md (inclusion: always)
     steering_gov = """---
@@ -1617,7 +1677,7 @@ pause
         f.write(bat_content)
 
     # 11. Sistema Core Vivo en 3 Capas (VERSION_CORE_KIRO.txt + actualizar_core_kiro.py + programadores diarios)
-    version_core_txt = "1.8|06/12/2026|Optimización Interna Kiro (Poda, Ondas Specs, Hooks Zero-Idle, Prefijos Sandbox)\n"
+    version_core_txt = "1.9|06/12/2026|Context Engineering Kiro (Sandwich, Indice YAML, Think in Code, Relevo 65%, JSON, Sensor Pre-Push)\n"
     with open(os.path.join(temp_dir, "VERSION_CORE_KIRO.txt"), "w", encoding="utf-8") as f:
         f.write(version_core_txt)
 

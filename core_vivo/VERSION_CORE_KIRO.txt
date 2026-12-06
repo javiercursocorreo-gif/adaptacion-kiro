@@ -1,1 +1,1 @@
-1.8|06/12/2026|Optimización Interna Kiro (Poda, Ondas Specs, Hooks Zero-Idle, Prefijos Sandbox)
+1.9|06/12/2026|Context Engineering Kiro (Sandwich, Indice YAML, Think in Code, Relevo 65%, JSON, Sensor Pre-Push)
