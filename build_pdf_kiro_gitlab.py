@@ -1634,6 +1634,35 @@ description: Empaqueta un proyecto en un documento autónomo listo para pegar al
     if os.path.exists(csv_src):
         shutil.copyfile(csv_src, os.path.join(temp_dir, "plantilla_matriz_gap_funcional.csv"))
 
+    # 8b. Ejemplo real completo de comparativa de requisitos y Excel resultado (00. PRUEBA_GAP_CONSULTOR_PRIVADO)
+    ejemplo_src = os.path.join(os.path.dirname(BASE_DIR), "00. PRUEBA_GAP_CONSULTOR_PRIVADO")
+    if os.path.isdir(ejemplo_src):
+        ejemplo_dst = os.path.join(temp_dir, "ejemplo_comparativa_requisitos")
+        os.makedirs(ejemplo_dst, exist_ok=True)
+        ficheros_ejemplo = [
+            "RESULTADO_ANTIGRAVITY_GAP_ADMS.xlsx",
+            "PASO_2_DISENO_FUNCIONAL_Y_TEST_CASES.pdf",
+            "PASO_3_PROTOTIPO_OMS_CALL_CENTER.html",
+            "veredictos_gap.json",
+            "generar_evidencias_adms.py",
+            "generar_paso1_excel.py",
+            "generar_paso2_pdf_docx.py",
+            "validar_veredictos_gap.py",
+        ]
+        for fn in ficheros_ejemplo:
+            src_f = os.path.join(ejemplo_src, fn)
+            if os.path.exists(src_f):
+                shutil.copyfile(src_f, os.path.join(ejemplo_dst, fn))
+        with open(os.path.join(ejemplo_dst, "LEEME_EJEMPLO_GAP.txt"), "w", encoding="utf-8") as f:
+            f.write(
+                "EJEMPLO REAL DE COMPARATIVA DE REQUISITOS (GAP FUNCIONAL)\n"
+                "========================================================\n\n"
+                "- RESULTADO_ANTIGRAVITY_GAP_ADMS.xlsx : Hoja Excel final con los veredictos y citas de cobertura.\n"
+                "- PASO_2_DISENO_FUNCIONAL_Y_TEST_CASES.pdf : Diseño funcional y casos de prueba derivados del GAP.\n"
+                "- PASO_3_PROTOTIPO_OMS_CALL_CENTER.html : Prototipo interactivo HTML resultante.\n"
+                "- veredictos_gap.json / *.py : Datos estructurados y scripts deterministas que generaron el resultado.\n"
+            )
+
     # 9. .gitlab-ci.yml
     gitlab_ci_content = """# Publicación Automática de Dashboards e Informes en GitLab Pages
 pages:
