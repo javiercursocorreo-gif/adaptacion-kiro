@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualizar tu Kit Amazon Kiro · v2.0</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%); color: #f8fafc; min-height: 100vh; padding: 28px 18px 60px; line-height: 1.55; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .back { display: inline-block; color: #38bdf8; text-decoration: none; font-weight: 800; font-size: 0.96rem; margin-bottom: 16px; }
+    .hero { text-align: center; background: rgba(15,23,42,0.9); border: 1px solid rgba(34,197,94,0.5); border-radius: 20px; padding: 24px 22px; margin-bottom: 18px; }
+    .badge { display: inline-block; background: rgba(34,197,94,0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.45); padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.98rem; max-width: 680px; margin: 0 auto; }
+    .version-banner { background: rgba(2,132,199,0.16); border: 1px solid rgba(56,189,248,0.5); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .version-banner strong { color: #bae6fd; font-size: 1rem; }
+    .version-banner span { color: #e2e8f0; font-size: 0.92rem; }
+    .safe-box { background: rgba(22,163,74,0.14); border: 1px solid rgba(74,222,128,0.45); border-radius: 14px; padding: 18px 22px; margin-bottom: 18px; color: #dcfce7; font-size: 1.02rem; line-height: 1.7; }
+    .safe-box ul { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 8px; }
+    .warn-box { background: rgba(245,158,11,0.14); border: 1px solid rgba(251,191,36,0.5); border-radius: 14px; padding: 15px 20px; margin-top: 18px; color: #fef3c7; font-size: 0.96rem; line-height: 1.6; }
+    .panel { background: rgba(30,41,59,0.95); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 24px 22px; }
+    .panel h2 { font-size: 1.25rem; color: #fff; margin-bottom: 14px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px 17px; margin-bottom: 12px; }
+    .step-num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #0284c7; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .step-body { font-size: 0.98rem; color: #e2e8f0; }
+    .step-body strong { color: #fff; }
+    .step-body code { background: rgba(255,255,255,0.12); padding: 2px 7px; border-radius: 6px; font-size: 0.92rem; color: #fde68a; }
+    .news-list { margin-top: 18px; background: rgba(15,23,42,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 16px 20px; }
+    .news-list h3 { font-size: 1rem; color: #fde68a; margin-bottom: 8px; }
+    .news-list ul { margin-left: 18px; font-size: 0.94rem; color: #cbd5e1; line-height: 1.65; }
+    .first-note { margin-top: 16px; text-align: center; font-size: 0.92rem; color: #94a3b8; }
+    .first-note a { color: #38bdf8; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html?v=20261223" class="back">← Volver al Portal Amazon Kiro</a>
+
+    <div class="hero">
+      <div class="badge">ENTORNO CORPORATIVO · CORE v2.0</div>
+      <h1>🔄 Actualizar tu Kit de Amazon Kiro</h1>
+      <p>Pon al día tus reglas de gobernanza <strong>sin crear carpetas nuevas</strong> y <strong>sin tocar ninguno de tus documentos ni informes</strong>.</p>
+    </div>
+
+    <div class="version-banner">
+      <strong>📅 Última versión publicada: v2.0 · 23/12/2026</strong>
+      <span>A partir de v2.0 verás tu fecha en <code>00_FECHA_ULTIMA_ACTUALIZACION.txt</code></span>
+    </div>
+
+    <div class="panel">
+      <div class="safe-box">
+        <strong style="font-size:1.08rem;">🛡️ Antes de empezar: tranquilidad total</strong>
+        <ul>
+          <li><strong>No tienes que descargar nada antes:</strong> Kiro se conecta solo a GitHub y baja la última versión del Core por ti.</li>
+          <li><strong>Tus carpetas <code>fuentes_datos/</code> e <code>informes/</code> nunca se borran ni se sobrescriben.</strong></li>
+          <li>Para las próximas actualizaciones, podrás usar el fichero <strong><code>00_FECHA_ULTIMA_ACTUALIZACION.txt</code></strong> para comparar tu fecha con la de esta pantalla.</li>
+        </ul>
+      </div>
+
+      <h2>Pasos para actualizar (30 segundos)</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">En tu chat de Amazon Kiro (dentro de tu workspace actual), escribe exactamente:<br>
+          <code>Actualiza mi Core</code></div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">Espera unos segundos a que te confirme que ha terminado. <strong>Tus fuentes, análisis e informes siguen intactos.</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">Cuando termine, te confirmará en el chat que tu Core está actualizado. <strong>Si no te aparece el fichero <code>00_FECHA_ULTIMA_ACTUALIZACION.txt</code> o te sale algún error, avisa al administrador.</strong></div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <strong>⚠️ Importante sobre la estructura:</strong> Mantén intactas las carpetas <strong><code>fuentes_datos</code></strong>, <strong><code>informes</code></strong>, <strong><code>.kiro/steering</code></strong>, <strong><code>.kiro/hooks</code></strong> y <strong><code>.kiro/specs</code></strong>. No las renombres ni las muevas fuera del workspace, porque si no las actualizaciones automáticas dejarán de funcionar.
+    </div>
+
+    <div class="news-list">
+      <h3>✨ Qué trae la versión v2.0 (23/12/2026)</h3>
+      <ul>
+        <li>Regla de <strong>unificación y cero solapes</strong> (sin duplicar plantillas ni archivos <em>steering</em>).</li>
+        <li><strong>Privacidad MCP y cero instalaciones innecesarias</strong> (permisos mínimos de solo lectura <code>read_api</code> en GitLab/Jira).</li>
+        <li><strong>Aviso inteligente de modelo</strong> (<code>Mode Auto</code> por defecto vs. subir de modelo en tareas complejas).</li>
+        <li><strong>Limpieza <em>Zero-Noise</em></strong> y escritura segura de archivos (Windows/Mac).</li>
+        <li>Fichero <strong><code>00_FECHA_ULTIMA_ACTUALIZACION.txt</code></strong> para comprobar tu versión a partir de ahora.</li>
+      </ul>
+    </div>
+
+    <div class="first-note">
+      ¿Primera instalación en un equipo nuevo? Descarga el <a href="02.%20WORKSPACE-KIRO-GITLAB-PLANTILLA.zip?v=20261223" download>Kit Inicial ZIP (23/12/2026 · v2.0) ⬇</a>.
+    </div>
+  </div>
+</body>
+</html>

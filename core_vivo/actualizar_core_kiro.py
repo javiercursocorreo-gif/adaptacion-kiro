@@ -14,6 +14,7 @@ BASE_URL = "https://javiercursocorreo-gif.github.io/adaptacion-kiro/core_vivo"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 ARCHIVOS_CORE = [
+    "00_FECHA_ULTIMA_ACTUALIZACION.txt",
     "AGENTS.md",
     ".kiro/steering/gobernanza.md",
     ".kiro/steering/analista-gap.md",

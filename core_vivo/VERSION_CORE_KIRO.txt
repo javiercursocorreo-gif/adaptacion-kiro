@@ -1,1 +1,1 @@
-1.9|06/12/2026|Context Engineering Kiro (Sandwich, Indice YAML, Think in Code, Relevo 65%, JSON, Sensor Pre-Push)
+2.0|23/12/2026|Unificación, Privacidad MCP (read_api), Aviso de modelo, Zero-Noise y 00_FECHA_ULTIMA_ACTUALIZACION.txt

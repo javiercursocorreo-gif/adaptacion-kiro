@@ -1,0 +1,24 @@
+========================================================
+  AMAZON KIRO & GITLAB — ESTADO DEL CORE
+========================================================
+Versión instalada: v2.0
+Fecha de última actualización: 23/12/2026
+
+Novedades incluidas en v2.0:
+- Unificación y cero solapes (sin duplicar plantillas ni steering).
+- Privacidad MCP (permisos mínimos read_api en GitLab/Jira).
+- Aviso inteligente de modelo (Mode Auto vs. superior).
+- Cero instalaciones innecesarias y carpeta limpia (Zero-Noise).
+- Guía directa ACTUALIZAR_KIT_KIRO.html.
+
+CÓMO SABER SI ESTÁS AL DÍA:
+Compara la fecha de arriba con la que aparece en el portal
+de Amazon Kiro. Si tu fecha es más antigua:
+1. Abre tu carpeta del workspace en Amazon Kiro.
+2. Escribe en el chat: Actualiza mi Core
+
+IMPORTANTE:
+Mantén la estructura original de carpetas (fuentes_datos,
+informes, .kiro/steering, .kiro/hooks y .kiro/specs).
+Tus documentos e informes NUNCA se borran ni se sobrescriben.
+========================================================
